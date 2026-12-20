@@ -1,0 +1,34 @@
+[
+    {
+        "candidate": "A",
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "load_seconds": 61.5767,
+        "smoke_test": {
+            "answer": "The duration of Course X is four weeks. This can be determined from [SMOKE-01], which states that \"Course X lasts four weeks.\"",
+            "latency_seconds": 26.4545,
+            "input_tokens": 121,
+            "output_tokens": 33
+        },
+        "setup_status": "OK",
+        "total_run_seconds": 535.6835
+    },
+    {
+        "candidate": "B",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "load_seconds": 134.3131,
+        "smoke_test": {
+            "answer": "Course X lasts four weeks.",
+            "latency_seconds": 15.5766,
+            "input_tokens": 136,
+            "output_tokens": 7
+        },
+        "setup_status": "OK",
+        "total_run_seconds": 497.0582
+    }
+]

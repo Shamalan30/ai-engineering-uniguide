@@ -1,0 +1,8 @@
+candidate,failure_type,count
+A,incomplete_redirection,1
+A,incorrect_policy_reasoning,1
+A,missing_citation,2
+B,conflicting_evidence_failure,1
+B,incomplete_redirection,1
+B,incorrect_policy_reasoning,1
+B,missing_citation,3

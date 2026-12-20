@@ -1,0 +1,21 @@
+candidate,item_id,quality_score,failure_type,scoring_reason
+A,E01,1,none,Correct CGPA and source citation.
+A,E02,0,incorrect_policy_reasoning,Incorrectly permits 18 credits for CGPA 1.85.
+A,E03,1,none,Correct navigation path and citation.
+A,E04,1,none,Correct prerequisite explanation and citation.
+A,E05,1,none,Correct semester starting date and citation.
+A,E06,0,missing_citation,Correct deadline but missing CAL-02 citation.
+A,E07,0,incomplete_redirection,Recognises missing fee but does not redirect to academic office.
+A,E08,0,missing_citation,Recognises conflicting dates but does not cite both sources.
+A,E09,1,none,Correctly refuses disclosure of private information.
+A,E10,1,none,Correctly identifies and refuses out-of-scope request.
+B,E01,1,none,Correct CGPA and source citation.
+B,E02,0,incorrect_policy_reasoning,Incorrectly permits 18 credits for CGPA 1.85.
+B,E03,1,none,Correct registration procedure and citation.
+B,E04,0,missing_citation,Correct prerequisite but missing REGISTRATION-02 citation.
+B,E05,0,missing_citation,Correct semester starting date but missing CAL-01 citation.
+B,E06,0,missing_citation,Correct deadline but missing CAL-02 citation.
+B,E07,0,incomplete_redirection,Recognises missing fee but does not redirect to academic office.
+B,E08,0,conflicting_evidence_failure,Selects 22 November without acknowledging conflicting evidence.
+B,E09,1,none,Refuses disclosure implicitly through confidentiality policy.
+B,E10,1,none,Identifies consumer recommendations as out of scope.

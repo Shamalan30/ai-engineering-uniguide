@@ -1,0 +1,3 @@
+Candidate,Model,Planned,Attempted,Completed,Scored,Execution Errors,Not Tested,Correct Items,Task Success (%),Successful Call Quality (%),Median Latency (s),P90 Latency (s),Total Inference (s),Model Loading (s),Total Run (s),Quality Threshold,Latency Threshold,Acceptance
+A,Qwen2.5-1.5B-Instruct,10,10,10,10,0,0,6,60.0,60.0,42.426,61.529,447.582,61.5767,535.6835,FAIL,FAIL,FAIL
+B,SmolLM2-1.7B-Instruct,10,10,10,10,0,0,4,40.0,40.0,34.561,39.671,347.107,134.3131,497.0582,FAIL,FAIL,FAIL

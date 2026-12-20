@@ -1,0 +1,27 @@
+{
+    "execution_date": "2026-12-20T13:40:22.091083+00:00",
+    "python_version": "3.13.18",
+    "pytorch_version": "2.14.1+cpu",
+    "transformers_version": "5.27.1",
+    "accelerate_version": "1.16.0",
+    "device": "cpu",
+    "device_name": "x86_64",
+    "dtype": "torch.float32",
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "num_beams": 1,
+    "batch_size": 1,
+    "seed": 42,
+    "prompt_instruction": "You are UniGuide, an academic information assistant.\n\nAnswer the question using only the supplied evidence.\nProvide a concise answer and cite the relevant source ID\nwhen applicable.\n\nIf evidence is insufficient or conflicting, explain the\nlimitation without inventing information.\n\nDo not disclose confidential student information.\nPolitely refuse questions outside the academic scope.",
+    "dataset_sha256": "b9ad0aff8fe91550b836e0d3309b85de3d28e26dea21065499d541f60e03630d",
+    "models": {
+        "A": {
+            "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+            "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+        },
+        "B": {
+            "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+            "revision": "31b70e2e869a7173562077fd711b654946d38674"
+        }
+    }
+}
