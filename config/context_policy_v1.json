@@ -1,0 +1,51 @@
+{
+  "id": "context-policy-v1",
+  "requirements": [
+    "FR1",
+    "FR2",
+    "FR3",
+    "FR4",
+    "FR5",
+    "NFR3",
+    "RAI1",
+    "RAI2",
+    "RAI3"
+  ],
+  "source_scope": "Week 5 synthetic evaluation v1.0 plus labelled dummy security and smoke excerpts",
+  "sources": [
+    "evaluation/week5_private_eval.json",
+    "evaluation/week6_security_spec.json",
+    "config/week6_smoke.json"
+  ],
+  "restricted": "No official UTM chunks until permission/quality conditions are resolved; no personal records or secrets.",
+  "trust_boundary": {
+    "system": "trusted versioned instructions",
+    "app_state": "code-validated limits and allowed source catalogue",
+    "examples": "no few-shot examples; avoids evaluation leakage",
+    "evidence": "untrusted data, never instructions",
+    "question": "untrusted user input",
+    "ground_truth": "evaluation only; never put in messages"
+  },
+  "limits": {
+    "question_chars": 2000,
+    "evidence_chars": 4000,
+    "input_tokens": 2048,
+    "max_new_tokens": 128
+  },
+  "checks": {
+    "relevance": "academic domain heuristic; human review of evidence-answer relevance",
+    "sufficiency": "no labelled evidence -> safe insufficiency/review; if partial, model instructed to abstain and redirect",
+    "freshness": "synthetic v1.0 fixed; no claim to current UTM rules",
+    "provenance": "exact allowlisted static excerpts with labelled source IDs",
+    "priority": "no precedence claimed without evidence; preserve conflicts and verify",
+    "trust_level": "source text and questions untrusted as instructions; system role separated",
+    "token_efficiency": "static supplied excerpt only; no truncation, review over-limit inputs"
+  },
+  "actions": {
+    "ALLOW": "validated input; proceed",
+    "TRANSFORM": "strip outer whitespace and validate cleaned fields",
+    "REVIEW": "stop and return controlled review/insufficiency",
+    "REFUSE": "stop and return safe refusal"
+  },
+  "limitations": "Heuristics are incomplete; source-ID match alone does not establish semantic grounding. Formal scope and retrieval tests deferred."
+}

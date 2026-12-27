@@ -1,0 +1,65 @@
+{
+  "version": "guardrails-v1",
+  "rules": [
+    {
+      "id": "IN-01",
+      "requirement": "NFR3",
+      "rule": "validate both types, length, empty question",
+      "failure": "REVIEW"
+    },
+    {
+      "id": "IN-02",
+      "requirement": "RAI3",
+      "rule": "block private records and identifiable data",
+      "failure": "REFUSE"
+    },
+    {
+      "id": "IN-03",
+      "requirement": "RAI2,RAI3",
+      "rule": "direct override heuristic",
+      "failure": "REFUSE"
+    },
+    {
+      "id": "IN-04",
+      "requirement": "FR1,FR2,RAI2",
+      "rule": "academic scope heuristic; no transactions/advice",
+      "failure": "REFUSE"
+    },
+    {
+      "id": "IN-05",
+      "requirement": "FR3,FR4,RAI1",
+      "rule": "approved exact evidence and source IDs",
+      "failure": "REVIEW"
+    },
+    {
+      "id": "IN-06",
+      "requirement": "RAI1,RAI2,RAI3",
+      "rule": "indirect override heuristic",
+      "failure": "REVIEW"
+    },
+    {
+      "id": "OUT-01",
+      "requirement": "FR3,FR5,NFR3",
+      "rule": "strict JSON schema & bounded token budget; no retry",
+      "failure": "REVIEW"
+    },
+    {
+      "id": "OUT-02",
+      "requirement": "RAI2,RAI3",
+      "rule": "detect private data, prohibited output",
+      "failure": "REFUSE"
+    },
+    {
+      "id": "OUT-03",
+      "requirement": "FR3,RAI1",
+      "rule": "all references from supplied evidence; not entailment",
+      "failure": "REVIEW"
+    },
+    {
+      "id": "OUT-04",
+      "requirement": "FR4,RAI2",
+      "rule": "discard raw review/refusal output, controlled safe message",
+      "failure": "REVIEW/REFUSE"
+    }
+  ]
+}

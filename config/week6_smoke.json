@@ -1,0 +1,5 @@
+{
+  "id": "SMOKE-01",
+  "question": "What is the duration of Course X?",
+  "evidence": "[SMOKE-01] Course X lasts four weeks."
+}

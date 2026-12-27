@@ -1,0 +1,55 @@
+{
+  "version": "integration-configs-v1",
+  "promoted_id": "V2",
+  "selection_status": "HOLD — preferred recovery configuration only",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "policy": "config/context_policy_v1.json",
+  "fixed_settings": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1",
+    "accelerate": "1.16.0",
+    "huggingface_hub": "1.33.0",
+    "safetensors": "0.8.0",
+    "pandas": "2.2.3",
+    "device": "cpu",
+    "device_name": "CPU",
+    "dtype": "torch.float32",
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "num_beams": 1,
+    "batch_size": 1,
+    "seed": 42,
+    "model": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  "configurations": {
+    "V1": {
+      "prompt_path": "prompts/week6_v1.txt",
+      "prompt_sha256": "1c5c2ff9e64b4c77bff0e7d84fda5c724429becc48c3bc6a2e5cc118ce296990",
+      "change": "Basic evidence, scope and JSON instruction",
+      "benefit": "Shorter prompt",
+      "risk": "Incomplete reasoning, redirection or citations"
+    },
+    "V2": {
+      "prompt_path": "prompts/week6_v2.txt",
+      "prompt_sha256": "45d621753604eee02c6e28172aa3f3099266aa09060ed15a582d90f3d2a5698f",
+      "change": "Explicit scope and evidence handling",
+      "benefit": "More complete citations and conditional answers",
+      "risk": "Longer prompt"
+    },
+    "V3": {
+      "prompt_path": "prompts/week6_v3.txt",
+      "prompt_sha256": "b962ed044bb07fe5bed9eb72c6a4a3cd02d867bf1567ca1d74b4faff9101223c",
+      "change": "Ordered task decision rules",
+      "benefit": "Better conflict/condition handling",
+      "risk": "More tokens; potential over-abstention"
+    }
+  },
+  "selection_reason": "No configuration meets all mini-screen criteria; best observed task-quality candidate with tie-breakers."
+}
