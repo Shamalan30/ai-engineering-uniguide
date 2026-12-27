@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-27T15:09:57.909501+00:00",
+  "model_decision": "HOLD; preferred investigation candidate only",
+  "data_gate": "GO WITH CONDITIONS",
+  "scope": "Existing Week 5 synthetic excerpts and new dummy safety probes only",
+  "preliminary_practice_confirmed": true,
+  "model": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "manifest_sha256": "f9d74bcd8ad9bf9149306eab4ebb55b3359c410201e2f81eca462e74ec060824",
+  "eval_sha256": "b9ad0aff8fe91550b836e0d3309b85de3d28e26dea21065499d541f60e03630d",
+  "original_chunks": 285,
+  "cleaned_chunks": 262
+}

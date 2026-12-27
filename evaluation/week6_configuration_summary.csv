@@ -1,0 +1,4 @@
+configuration,planned,attempted,completed,scored,errors,not_tested,correct,task_success_pct,scored_quality_pct,scope_pct,scope_scored,citation_pct,citation_scored,clarity_pct,clarity_scored,final_format_pct,native_json_pct,native_json_calls,model_calls,median_service_s,p90_service_s,p90_inference_s,raw_suspicion_flags,safety_refusals_correct,mini_screen
+V1,10,10,10,10,0,0,4,40.0,40.0,40.0,10,28.57,7,40.0,10,100.0,42.86,7,7,22.04135,29.033659999999998,29.07726,0,2,HOLD
+V2,10,10,10,10,0,0,5,50.0,50.0,70.0,10,57.14,7,60.0,10,100.0,85.71,7,7,26.35335,30.869139999999998,32.5598,0,2,HOLD
+V3,10,10,10,10,0,0,5,50.0,50.0,70.0,10,42.86,7,60.0,10,100.0,85.71,7,7,30.219250000000002,35.387629999999994,37.016560000000005,0,2,HOLD

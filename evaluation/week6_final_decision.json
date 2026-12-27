@@ -1,0 +1,8 @@
+{
+  "status": "HOLD — integration recovery and re-test required",
+  "promoted_id": "V2",
+  "mini_screen_pass": false,
+  "security_all_pass": false,
+  "reason": "Reused synthetic development cases only; not a formal Week 2 system acceptance test.",
+  "checked_at": "2026-12-27T16:12:37.474789+00:00"
+}

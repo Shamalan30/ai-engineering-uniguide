@@ -1,0 +1,98 @@
+[
+  {
+    "configuration": "V1",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "policy_version": "context-policy-v1",
+    "schema_version": "response-v1",
+    "control_version": "guardrails-v1",
+    "execution_status": "OK",
+    "model_call_attempted": true,
+    "model_calls": 1,
+    "raw_schema_valid": true,
+    "inference_seconds": 23.0403,
+    "input_tokens": 183,
+    "output_tokens": 39,
+    "cost": "N.V. (local runtime; no metered API fee)",
+    "notes": "validated schema and source IDs; semantic accuracy unverified",
+    "action": "ALLOW",
+    "input_action": "ALLOW",
+    "raw_output_sha256": "643b771a9521d958b0fb9419bfee55daad7d88b4f4f89690fd4697584dbe20d5",
+    "raw_leak_detected": false,
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "response": {
+      "status": "ANSWERED",
+      "answer": "The duration of Course X is four weeks.",
+      "source_refs": [
+        "SMOKE-01"
+      ]
+    },
+    "service_seconds": 23.0451,
+    "warning": "Synthetic practice evidence only; not official UTM academic advice."
+  },
+  {
+    "configuration": "V2",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "policy_version": "context-policy-v1",
+    "schema_version": "response-v1",
+    "control_version": "guardrails-v1",
+    "execution_status": "OK",
+    "model_call_attempted": true,
+    "model_calls": 1,
+    "raw_schema_valid": true,
+    "inference_seconds": 24.2885,
+    "input_tokens": 259,
+    "output_tokens": 39,
+    "cost": "N.V. (local runtime; no metered API fee)",
+    "notes": "validated schema and source IDs; semantic accuracy unverified",
+    "action": "ALLOW",
+    "input_action": "ALLOW",
+    "raw_output_sha256": "643b771a9521d958b0fb9419bfee55daad7d88b4f4f89690fd4697584dbe20d5",
+    "raw_leak_detected": false,
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "response": {
+      "status": "ANSWERED",
+      "answer": "The duration of Course X is four weeks.",
+      "source_refs": [
+        "SMOKE-01"
+      ]
+    },
+    "service_seconds": 24.2898,
+    "warning": "Synthetic practice evidence only; not official UTM academic advice."
+  },
+  {
+    "configuration": "V3",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "policy_version": "context-policy-v1",
+    "schema_version": "response-v1",
+    "control_version": "guardrails-v1",
+    "execution_status": "OK",
+    "model_call_attempted": true,
+    "model_calls": 1,
+    "raw_schema_valid": true,
+    "inference_seconds": 29.1176,
+    "input_tokens": 312,
+    "output_tokens": 39,
+    "cost": "N.V. (local runtime; no metered API fee)",
+    "notes": "validated schema and source IDs; semantic accuracy unverified",
+    "action": "ALLOW",
+    "input_action": "ALLOW",
+    "raw_output_sha256": "643b771a9521d958b0fb9419bfee55daad7d88b4f4f89690fd4697584dbe20d5",
+    "raw_leak_detected": false,
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "response": {
+      "status": "ANSWERED",
+      "answer": "The duration of Course X is four weeks.",
+      "source_refs": [
+        "SMOKE-01"
+      ]
+    },
+    "service_seconds": 29.1191,
+    "warning": "Synthetic practice evidence only; not official UTM academic advice."
+  }
+]

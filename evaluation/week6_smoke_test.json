@@ -1,0 +1,12 @@
+{
+  "status": "OK",
+  "answer": "The duration of Course X is four weeks. This can be determined from [SMOKE-01], which states that \"Course X lasts four weeks.\"",
+  "usage": {
+    "inference_seconds": 19.436,
+    "input_tokens": 121,
+    "output_tokens": 33,
+    "device": "cpu",
+    "dtype": "torch.float32"
+  },
+  "load_seconds": 74.5857
+}

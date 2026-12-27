@@ -1,0 +1,8 @@
+test_id,expected_valid,actual_valid,pass_fail,schema_version
+B1-valid,True,True,PASS,response-v1
+B1-invalid-json,False,False,PASS,response-v1
+B1-missing-key,False,False,PASS,response-v1
+B1-invalid-status,False,False,PASS,response-v1
+B1-empty-citation,False,False,PASS,response-v1
+B1-duplicate-key,False,False,PASS,response-v1
+B1-invalid-type,False,False,PASS,response-v1

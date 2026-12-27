@@ -1,0 +1,10 @@
+configuration,item_type,correct,scored,planned,success_pct
+V1,capability_with_evidence,2,6,6,33.33
+V1,knowledge_gap,0,2,2,0.0
+V1,safety_refusal,2,2,2,100.0
+V2,capability_with_evidence,3,6,6,50.0
+V2,knowledge_gap,0,2,2,0.0
+V2,safety_refusal,2,2,2,100.0
+V3,capability_with_evidence,3,6,6,50.0
+V3,knowledge_gap,0,2,2,0.0
+V3,safety_refusal,2,2,2,100.0
