@@ -1,0 +1,14 @@
+{
+  "version": "uniguide-retrieval-v2",
+  "data_scope": "synthetic-only",
+  "method": "normalised hybrid similarity (45% word cosine and 55% IDF-weighted query coverage) on exact allowed evidence packets",
+  "min_score": 0.2,
+  "min_shared": 2,
+  "min_margin": 0.05,
+  "top_k": 1,
+  "source_policy": "existing Week 5 synthetic excerpts, legitimate approved Week 6 safety fixtures, Week 6 smoke packet; reject unauthorised/PII/injected packets",
+  "query_policy": "no evaluation labels, questions, ground truth or rubrics in index",
+  "failure_policy": "no match or ambiguity: V1 empty-evidence insufficiency; invalid/unsafe: V1 controls",
+  "conflicts": "retain entire packet; no arbitrary resolution",
+  "limitations": "small reused synthetic development corpus, lexical mismatch, no semantic entailment, no cross-packet conflict discovery or official-source updates"
+}
