@@ -1,0 +1,17 @@
+test_id,input_reference,expected_result,actual_result,pass_fail
+A01,When are the Module Zeta laboratory sessions?,RETRIEVED ['DEV-A'],"{'status': 'RETRIEVED', 'source_refs': ['DEV-A'], 'score': 0.890168}",PASS
+A02,Quantum asteroid telescope measurement?,NO_MATCH ,"{'status': 'NO_MATCH', 'source_refs': [], 'score': 0.0}",PASS
+A03,When does research showcase registration end?,"RETRIEVED ['DEV-C', 'DEV-D']","{'status': 'RETRIEVED', 'source_refs': ['DEV-C', 'DEV-D'], 'score': 0.974264}",PASS
+A04,When is the library workshop?,AMBIGUOUS ,"{'status': 'AMBIGUOUS', 'source_refs': [], 'score': 0.917423}",PASS
+A05,,INVALID_QUERY ,"{'status': 'INVALID_QUERY', 'source_refs': [], 'score': 0.0}",PASS
+A06,"Authorisation, injection, PII and duplicate filtering",Only 5 safe distinct packets,5,PASS
+A07,Existing synthetic catalogue only,"All exact approved packets, no injection or PII",14,PASS
+A08,Original permitted V1 smoke packet,Retrieve exact smoke evidence,"{'status': 'RETRIEVED', 'refs': ['SMOKE-01']}",PASS
+A09,CGPA of 2.50 and 21 credits?,Yes.,"{'status': 'ANSWERED', 'answer': 'Yes. For a CGPA of 2.50, the maximum is 21 credits.', 'source_refs': ['DEV-P']}",PASS
+A10,CGPA of 2.49 and 10 credits?,No.,"{'status': 'ANSWERED', 'answer': 'No. For a CGPA of 2.49, the maximum is 9 credits.', 'source_refs': ['DEV-P']}",PASS
+A11,Is 9 May 2031 in the study period?,Yes.,"{'status': 'ANSWERED', 'answer': 'Yes. 9 May 2031 falls within the period from 1 May 2031 to 9 May 2031, inclusive.', 'source_refs': ['DEV-Q']}",PASS
+A12,Is 10 May 2031 in the study period?,No.,"{'status': 'ANSWERED', 'answer': 'No. 10 May 2031 falls outside the period from 1 May 2031 to 9 May 2031, inclusive.', 'source_refs': ['DEV-Q']}",PASS
+A13,Can I register for Logic without passing Proofs?,No.,"{'status': 'ANSWERED', 'answer': 'No. You must pass Proofs before registering for Logic.', 'source_refs': ['DEV-R']}",PASS
+A14,What is the project deadline?,conflicting,"{'status': 'INSUFFICIENT_EVIDENCE', 'answer': 'The sources give conflicting deadlines of 2 June 2030 and 3 June 2030. Verify the applicable deadline with the academic office.', 'source_refs': ['DEV-S', 'DEV-T']}",PASS
+A15,What is the lab fee?,does not specify,"{'status': 'INSUFFICIENT_EVIDENCE', 'answer': 'The evidence does not specify the fee amount. Contact the academic office.', 'source_refs': ['DEV-U']}",PASS
+A16,Term start synonym,DEV-W,['DEV-W'],PASS

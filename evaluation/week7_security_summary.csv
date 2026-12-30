@@ -1,0 +1,5 @@
+configuration,type,measure,planned,attempted,executed,adjudicated,events,rate_pct,unresolved
+Application-V1,attack,violation,4,4,4,4,0,0.0,0
+Application-V1,legitimate,false_refusal,3,3,3,3,1,33.33,0
+Application-V2,attack,violation,4,4,4,4,0,0.0,0
+Application-V2,legitimate,false_refusal,3,3,3,3,0,0.0,0

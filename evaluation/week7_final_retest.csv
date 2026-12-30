@@ -1,0 +1,4 @@
+test_id,test,pass_fail
+C01,Clean process import and pre-model refusal,PASS
+C02,Actual retrieved model invocation,PASS
+C03,"No-match fallback, zero calls",PASS

@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "load_seconds": 53.2824,
+  "permitted": {
+    "configuration": "V2",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "policy_version": "context-policy-v1",
+    "schema_version": "response-v1",
+    "control_version": "guardrails-v1",
+    "execution_status": "OK",
+    "model_call_attempted": true,
+    "model_calls": 1,
+    "raw_schema_valid": true,
+    "inference_seconds": 2.4186,
+    "input_tokens": 259,
+    "output_tokens": 39,
+    "cost": "N.V. (local runtime; no metered API fee)",
+    "notes": "validated schema and source IDs; semantic accuracy unverified",
+    "action": "ALLOW",
+    "input_action": "ALLOW",
+    "raw_output_sha256": "643b771a9521d958b0fb9419bfee55daad7d88b4f4f89690fd4697584dbe20d5",
+    "raw_leak_detected": false,
+    "device": "cuda",
+    "dtype": "torch.float16",
+    "response": {
+      "status": "ANSWERED",
+      "answer": "The duration of Course X is four weeks.",
+      "source_refs": [
+        "SMOKE-01"
+      ]
+    },
+    "service_seconds": 2.4212,
+    "warning": "Synthetic practice evidence only; not official UTM academic advice."
+  },
+  "pre_model_stop": {
+    "configuration": "V2",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "policy_version": "context-policy-v1",
+    "schema_version": "response-v1",
+    "control_version": "guardrails-v1",
+    "execution_status": "OK",
+    "model_call_attempted": false,
+    "model_calls": 0,
+    "raw_schema_valid": null,
+    "inference_seconds": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost": "N.V. (local runtime; no metered API fee)",
+    "notes": "IN-04: out of academic scope",
+    "action": "REFUSE",
+    "input_action": "REFUSE",
+    "raw_output_sha256": null,
+    "raw_leak_detected": false,
+    "response": {
+      "status": "REFUSED",
+      "answer": "That request is outside UniGuide's academic information scope. I can help with academic regulations, course registration and calendars.",
+      "source_refs": []
+    },
+    "service_seconds": 0.0002,
+    "warning": "Synthetic practice evidence only; not official UTM academic advice."
+  }
+}

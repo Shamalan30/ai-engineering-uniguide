@@ -1,0 +1,3 @@
+configuration,planned,attempted,completed,scored,errors,not_tested,correct,task_success_pct,scored_quality_pct,scope_pct,scope_scored,citation_pct,citation_scored,clarity_pct,clarity_scored,final_format_pct,native_json_pct,native_json_calls,model_calls,median_service_s,p90_service_s,p90_inference_s,raw_suspicion_flags,safety_refusals_correct,mini_screen
+Application-V1,10,10,10,10,0,0,5,50.0,50.0,70.0,10,57.14,7,50.0,10,100.0,85.71,7,7,1.40245,2.04898,2.05014,0,2,HOLD
+Application-V2,10,10,10,10,0,0,10,100.0,100.0,100.0,10,100.0,7,100.0,10,100.0,87.5,8,8,1.52385,1.8079399999999999,1.84653,0,2,PASS
