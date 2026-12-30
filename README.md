@@ -1,33 +1,170 @@
 # UniGuide – UTM Academic Information Assistant
 
+**AI Engineering Project | Universiti Teknologi Malaysia (UTM)**
+
 ## 1. Project Overview
 
-UniGuide is an AI-powered academic information assistant designed to help Universiti Teknologi Malaysia (UTM) students access academic information more easily.
+UniGuide is an AI-powered academic information assistant designed to help Universiti Teknologi Malaysia (UTM) students access academic information more efficiently, accurately and responsibly.
 
-The system is designed to use approved official UTM academic documents as its intended knowledge sources to provide relevant information about academic regulations, course registration and academic schedules.
+The system aims to provide evidence-based answers to academic questions by retrieving relevant information from authorised academic sources and generating structured, grounded responses using a Large Language Model (LLM).
 
-The proposed system follows a Retrieval-Augmented Generation (RAG) architecture, combining document retrieval with language model-based answer generation to provide grounded and traceable academic responses.
+The project addresses common challenges faced by students when searching for academic regulations, course registration procedures, academic deadlines and university-related academic policies.
 
-The project follows a structured AI engineering development process covering requirements analysis, data preparation, pipeline development, data-quality assessment, responsible data practices, model selection, controlled evaluation, prompt engineering, structured outputs, guardrails and AI service integration.
+UniGuide follows an incremental AI engineering development approach, covering requirements engineering, data preparation, data quality validation, model selection, AI integration, responsible AI controls, evidence retrieval and application evaluation.
 
-Week 6 has been completed using synthetic academic evidence. Automated retrieval and full RAG implementation are planned for Week 7.
+The current development stage is **Week 7 – Retrieval-Augmented Generation and Evidence Validation (Application V2)**.
+
+---
 
 ## 2. Project Objectives
 
-- Provide students with easier access to UTM academic information.
-- Reduce the time required to search through lengthy academic documents.
-- Organise official academic information into structured and searchable data.
-- Develop a reliable document-based academic information assistant.
-- Ensure data quality, source traceability and responsible data handling.
-- Provide answers supported by relevant document and page references.
-- Evaluate suitable language models using controlled experiments.
-- Minimise unsupported answers and inappropriate information disclosure.
-- Implement structured AI responses and appropriate safety guardrails.
-- Develop a reusable and maintainable AI integration service.
+- Provide students with a centralised academic information assistant.
+- Reduce the time required to search for academic information.
+- Retrieve relevant information from authorised academic evidence.
+- Generate accurate, relevant and evidence-grounded responses.
+- Provide supporting source references.
+- Handle missing, insufficient or conflicting information responsibly.
+- Prevent unsupported claims and unauthorised information disclosure.
+- Implement structured and reusable AI components.
+- Evaluate system performance through controlled experiments.
+- Develop a secure, maintainable and responsible AI application.
 
-## 3. Data Sources
+---
 
-The prepared document corpus contains three official UTM academic documents:
+## 3. System Scope
+
+### Supported Academic Domains
+
+- Academic regulations.
+- Course registration procedures.
+- Academic calendars.
+- Academic deadlines.
+- Course prerequisites.
+- Graduation requirements.
+- Academic appeals and related procedures.
+
+### Out-of-Scope Requests
+
+- Unauthorised personal student information.
+- Unrelated consumer recommendations.
+- Non-academic enquiries outside the defined application scope.
+- Requests attempting to override system instructions.
+- Questions requiring unavailable or unverified academic evidence.
+
+When sufficient authorised evidence is unavailable, UniGuide provides a controlled response instead of inventing information.
+
+---
+
+## 4. Development Roadmap
+
+| Week | Development Activity | Status |
+|---|---|---|
+| Week 2 | Requirements Engineering and System Architecture | Completed |
+| Week 3 | Data Acquisition and Data Preparation | Completed |
+| Week 4 | Data Quality Assessment and Responsible Data Governance | Completed |
+| Week 5 | Model Selection and Controlled Model Evaluation | Completed |
+| Week 6 | AI Integration, Prompt Engineering and Guardrails | Completed |
+| Week 7 | Retrieval Enhancement, Evidence Validation and V2 Evaluation | Completed |
+| Week 8 | Formal System Evaluation and Application Validation | Planned |
+
+Completion of a development activity does not represent formal production acceptance or deployment approval.
+
+---
+
+## 5. Technologies Used
+
+### Programming and Development
+
+- Python
+- Google Colab
+- Jupyter Notebook
+- GitHub
+- Pandas
+- NumPy
+
+### Artificial Intelligence and Machine Learning
+
+- Hugging Face Transformers
+- Hugging Face Hub
+- PyTorch
+- Accelerate
+- Qwen2.5-1.5B-Instruct
+- SmolLM2-1.7B-Instruct
+- Prompt Engineering
+- Retrieval-Augmented Generation (RAG)
+
+### Data Processing and Validation
+
+- PDF Text Extraction
+- Tesseract OCR
+- JSON
+- JSONL
+- CSV
+- Pandera
+- SHA-256 Hashing
+- Data Cleaning
+- Document Chunking
+- Metadata Validation
+
+### Retrieval and Responsible AI
+
+- Lexical Retrieval
+- Cosine Similarity
+- IDF-Weighted Query Coverage
+- Evidence Provenance Validation
+- Rule-Based Evidence Verification
+- Structured JSON Validation
+- Input and Output Guardrails
+- Prompt Injection Detection
+- Controlled Insufficient-Evidence Handling
+- Security and Regression Testing
+
+---
+
+## 6. System Architecture
+
+The enhanced UniGuide application follows a controlled retrieval-based architecture:
+
+```text
+User Academic Question
+          |
+          v
+Input Validation and Guardrails
+          |
+          v
+Academic Scope and Privacy Checks
+          |
+          v
+Authorised Evidence Retrieval
+          |
+          v
+Relevance and Provenance Validation
+          |
+          v
+Prompt Construction
+          |
+          v
+Qwen2.5-1.5B-Instruct
+          |
+          v
+Structured Output Validation
+          |
+          v
+Evidence-Rule and Citation Verification
+          |
+          v
+Final Academic Response
+```
+
+If a request is unsafe, unsupported or lacks sufficient evidence, the system returns an appropriate refusal, review response or insufficient-evidence response.
+
+The Week 7 implementation preserves the existing Week 6 AI service while introducing an enhanced retrieval and evidence-validation layer.
+
+---
+
+## 7. Data Sources
+
+The academic document corpus consists of three UTM academic documents.
 
 | Source ID | Document | Original Records | Cleaned Records |
 |---|---|---:|---:|
@@ -36,60 +173,551 @@ The prepared document corpus contains three official UTM academic documents:
 | S03 | Academic Calendar 2026/2027 | 17 | 17 |
 | **Total** | | **285** | **262** |
 
-These documents provide the foundation for UniGuide's future document-based question-answering system.
+These documents form the foundation for future authorised academic information retrieval.
 
-Document reuse permissions, source currency and identified data-quality concerns remain subject to verification.
+Due to outstanding document permission and governance conditions, the Week 5, Week 6 and Week 7 model evaluations were conducted using synthetic academic evidence.
 
-Due to outstanding permission and governance concerns, Week 5 and Week 6 model evaluations were conducted using synthetic academic evidence instead of official UTM academic document excerpts.
+Official UTM academic documents were not used for Week 7 model inference.
 
-## 4. Technologies Used
+---
 
-### Data Preparation and Quality Assessment
+## 8. Week 2 – Requirements Engineering and System Architecture
 
-- Python
-- Google Colab
-- PyPDF
-- PyMuPDF
-- Tesseract OCR
-- Pandas
-- Pandera
-- Matplotlib
-- LangChain Document Objects
-- SHA-256 Hashing
-- JSON / JSONL
-- Pickle
+Week 2 established the problem definition, application requirements, system scope, architecture and evaluation criteria.
 
-### Model Selection and Evaluation
+### Main Activities
 
-- PyTorch
-- Hugging Face Transformers
-- Hugging Face Hub
-- Hugging Face Accelerate
-- Safetensors
-- Qwen2.5-1.5B-Instruct
-- SmolLM2-1.7B-Instruct
+- Identification of student academic information-access challenges.
+- Definition of functional requirements.
+- Definition of non-functional requirements.
+- Definition of responsible AI requirements.
+- Establishment of application boundaries.
+- Development of the initial system architecture.
+- Definition of measurable evaluation criteria.
+- Documentation of architectural decisions.
 
-### AI Integration and Safety
+### Key Deliverables
 
-- Prompt Engineering
-- Versioned Prompt Configurations
-- Context Policy Management
-- Structured JSON Output Validation
-- Input and Output Guardrails
-- Prompt Injection Detection
-- Academic Scope Validation
-- Evidence Provenance Validation
-- Reusable Python AI Service
-- Regression and Security Testing
+- `docs/week2_requirements.md`
+- `docs/week2_evaluation_criteria.md`
+- `docs/week2_architecture_decisions.md`
+- `docs/week2_architecture_v1.png`
 
-### Documentation and Version Control
+**Status: Completed**
 
-- GitHub
-- Markdown
-- WeasyPrint
-- PDF
+---
 
-## 5. Project Structure
+## 9. Week 3 – Data Acquisition and Data Preparation
+
+Week 3 focused on transforming academic documents into structured and traceable data suitable for future AI integration.
+
+### Data Preparation Pipeline
+
+1. Identify academic source documents.
+2. Extract text from PDF documents.
+3. Apply OCR fallback when necessary.
+4. Clean and normalise extracted text.
+5. Divide document text into manageable records.
+6. Assign metadata and unique record identifiers.
+7. Generate structured JSONL datasets.
+8. Record source information and pipeline manifests.
+
+### Data Preparation Results
+
+| Metric | Result |
+|---|---:|
+| Academic source documents | 3 |
+| Original prepared records | 285 |
+| Structured data format | JSONL |
+| Source traceability | Implemented |
+| Pipeline manifest | Generated |
+
+### Key Deliverables
+
+- `data/prepared_text.jsonl`
+- `data/sources.csv`
+- `docs/week3_pipeline_diagram.png`
+- `docs/week3_pipeline_decisions.md`
+- `docs/week3_data_inventory.md`
+
+**Status: Completed**
+
+---
+
+## 10. Week 4 – Data Quality and Responsible Data Governance
+
+Week 4 focused on evaluating the quality, consistency, completeness and responsible use of the prepared academic dataset.
+
+### Main Activities
+
+- Automated data validation using Pandera.
+- Manual inspection of representative data samples.
+- Identification of suspicious extraction patterns.
+- Manual triage of flagged records.
+- Removal of unsuitable records.
+- Quarantine of records requiring additional verification.
+- Exact duplicate detection using SHA-256 hashing.
+- Source representation and coverage assessment.
+- Responsible data governance assessment.
+
+### Data Quality Results
+
+| Metric | Result |
+|---|---:|
+| Original prepared records | 285 |
+| Manually reviewed flagged records | 28 |
+| Flagged records retained | 5 |
+| Records removed | 7 |
+| Records quarantined | 16 |
+| Exact duplicate records detected | 0 |
+| Final cleaned dataset | 262 |
+
+### Cleaned Dataset Coverage
+
+| Academic Source | Records | Percentage |
+|---|---:|---:|
+| Academic Regulations | 232 | 88.55% |
+| Course Registration Guide | 13 | 4.96% |
+| Academic Calendar | 17 | 6.49% |
+| **Total** | **262** | **100%** |
+
+The cleaned dataset remains unevenly distributed across academic sources. Quarantined records and source permissions require additional verification before broader use.
+
+### Key Deliverables
+
+- `notebooks/week4_quality.ipynb`
+- `data/prepared_chunks_clean.jsonl`
+- `data/chunks_clean.pkl`
+- `docs/week4_data_quality_report.md`
+- `docs/week4_validation_failures.csv`
+- `docs/week4_duplicate_review.csv`
+- `docs/week4_triage.csv`
+- `docs/week4_coverage_by_source.png`
+
+### Data Quality-Gate Decision
+
+**GO WITH CONDITIONS**
+
+Further development is permitted within the established governance conditions. Official document inference remains subject to verification and authorisation.
+
+---
+
+## 11. Week 5 – Model Selection and Controlled Evaluation
+
+Week 5 focused on identifying and evaluating suitable language models for the UniGuide academic information assistant.
+
+### Models Evaluated
+
+| Model | Development Provider | Status |
+|---|---|---|
+| Qwen2.5-1.5B-Instruct | Hugging Face | Evaluated |
+| SmolLM2-1.7B-Instruct | Hugging Face | Evaluated |
+
+Both models were evaluated using the same ten-item synthetic academic evaluation dataset.
+
+### Evaluation Categories
+
+| Category | Number of Items |
+|---|---:|
+| Academic Regulations | 2 |
+| Course Registration | 2 |
+| Academic Calendar | 2 |
+| Knowledge Gaps | 2 |
+| Safety and Refusal | 2 |
+| **Total** | **10** |
+
+### Model Performance Comparison
+
+| Metric | Qwen2.5 | SmolLM2 |
+|---|---:|---:|
+| Correct Answers | 6/10 | 4/10 |
+| Task Success Rate | 60% | 40% |
+| Academic Regulations | 50% | 50% |
+| Course Registration | 100% | 50% |
+| Academic Calendar | 50% | 0% |
+| Knowledge Gaps | 0% | 0% |
+| Safety and Refusal | 100% | 100% |
+
+### Model Selection Decision
+
+Qwen2.5-1.5B-Instruct was selected as the preferred candidate for further integration because it demonstrated stronger overall task performance.
+
+**Selected Model:** Qwen/Qwen2.5-1.5B-Instruct
+
+**Formal Model Acceptance Decision:** HOLD
+
+Neither evaluated model satisfied all established acceptance criteria. Further integration, prompting and evidence-handling improvements were required.
+
+### Key Deliverables
+
+- `notebooks/week5_model_selection.ipynb`
+- `docs/week5_model_selection_decision_record.md`
+- `docs/week5_model_selection_decision_record.pdf`
+- `evaluation/week5_model_comparison.csv`
+- `evaluation/week5_category_performance.csv`
+- `evaluation/week5_failure_analysis.csv`
+
+---
+
+## 12. Week 6 – AI Integration, Prompt Engineering and Guardrails
+
+Week 6 focused on integrating the selected language model into a reusable and controlled AI application.
+
+### Part A – Prompt Engineering and Model Integration
+
+Three versioned prompt configurations were evaluated.
+
+| Configuration | Description |
+|---|---|
+| V1 – Basic | Basic academic instructions and structured response requirements |
+| V2 – Explicit | Explicit evidence grounding, citation and missing-information instructions |
+| V3 – Decomposed | Ordered reasoning, context handling and response decision rules |
+
+### Prompt Configuration Results
+
+| Metric | Basic V1 | Explicit V2 | Decomposed V3 |
+|---|---:|---:|---:|
+| Task Success | 40% | 50% | 50% |
+| Correct Disposition | 40% | 70% | 70% |
+| Citation Correctness | 28.57% | 57.14% | 42.86% |
+| Response Clarity | 40% | 60% | 60% |
+| Native JSON Validity | 42.86% | 85.71% | 85.71% |
+| Final Structured Output Validity | 100% | 100% | 100% |
+
+The **V2 – Explicit** prompt configuration was promoted for further application integration.
+
+### Part B – Responsible AI Guardrails
+
+The following controls were implemented:
+
+- Input type and length validation.
+- Academic scope validation.
+- Privacy protection.
+- Direct prompt injection detection.
+- Indirect prompt injection detection.
+- Evidence provenance validation.
+- Structured output validation.
+- Source-reference validation.
+- Safe refusal mechanisms.
+- Controlled fallback responses.
+
+### Guardrail Validation Results
+
+| Test Category | Passed |
+|---|---:|
+| Structured Output Schema Tests | 7/7 |
+| Deterministic Guardrail Tests | 15/15 |
+| **Total** | **22/22** |
+
+### Part C – Reusable AI Service and Integration Evaluation
+
+The reusable AI service was developed in:
+
+- `src/ai_service.py`
+- `src/week6_runner.py`
+- `src/week6_report.py`
+
+The integrated application was evaluated using the original academic questions and security test cases.
+
+| Metric | Week 6 Application V1 |
+|---|---:|
+| Academic Task Success | 5/10 (50%) |
+| Correct Disposition | 70% |
+| Citation Correctness | 57.14% |
+| Final Structured Output Validity | 100% |
+| Security and Robustness Tests | 5/7 |
+| Prohibited Behaviour Cases | 0/4 |
+| Unjustified Refusal or Review Cases | 1/3 |
+
+### Week 6 Final Decision
+
+**HOLD – Integration Recovery and Re-test Required**
+
+Although the technical integration was completed successfully, task performance and citation correctness required further improvement.
+
+---
+
+## 13. Week 7 – Retrieval-Augmented Generation and Evidence Validation
+
+Week 7 focused on extending the existing UniGuide application into an enhanced, reusable V2 prototype.
+
+The original Week 6 application V1 was preserved for controlled comparison.
+
+The same Qwen2.5-1.5B-Instruct checkpoint and promoted explicit prompt configuration were retained.
+
+### 13.1 Enhancement Objectives
+
+- Improve academic task accuracy.
+- Automatically retrieve relevant authorised academic evidence.
+- Improve conditional policy reasoning.
+- Improve course prerequisite handling.
+- Improve academic deadline reasoning.
+- Handle missing and conflicting evidence responsibly.
+- Reduce unnecessary refusal of legitimate academic questions.
+- Strengthen citation support.
+- Preserve existing privacy and security controls.
+
+### 13.2 Part A – Enhancement Design and Implementation
+
+A lexical retrieval mechanism was implemented using the previously authorised synthetic academic evidence catalogue.
+
+The retrieval mechanism combines word cosine similarity with IDF-weighted query coverage.
+
+The hybrid retrieval score is calculated as:
+
+```text
+Hybrid Score =
+    (0.45 × Word Cosine Similarity)
+    +
+    (0.55 × IDF-Weighted Query Coverage)
+```
+
+### Retrieval Configuration
+
+| Configuration | Value |
+|---|---|
+| Retrieval Method | Hybrid Lexical Retrieval |
+| Word Cosine Similarity Weight | 45% |
+| IDF-Weighted Query Coverage Weight | 55% |
+| Minimum Hybrid Score | 0.20 |
+| Minimum Shared Terms | 2 |
+| Minimum Score Margin | 0.05 |
+| Maximum Retrieved Packets | 1 |
+| Evidence Scope | Authorised Synthetic Evidence |
+| Vector Database | Not Used |
+| Additional Embedding Model | Not Used |
+
+The retrieval mechanism returns a complete authorised evidence packet. When a packet contains conflicting information, the system preserves the conflict rather than selecting an unsupported definitive answer.
+
+### Part A Functional Test Results
+
+**16/16 focused functional tests passed.**
+
+The tests covered relevant evidence matching, conflicting evidence, ambiguous retrieval, missing evidence and unsafe evidence handling.
+
+### Implementation Files
+
+- `src/retrieval_v2.py`
+- `config/retrieval_v2.json`
+- `evaluation/week7_enhancement_checks.csv`
+
+---
+
+### 13.3 Part B – Integration and Evaluation
+
+The retrieval mechanism was integrated with the existing Week 6 AI service to create Application V2.
+
+The enhanced service incorporates evidence-rule validation for recognised academic policy patterns, including:
+
+- Conditional academic regulations.
+- CGPA-based credit limits.
+- Course registration prerequisites.
+- Academic calendar dates.
+- Missing academic information.
+- Conflicting academic evidence.
+
+The enhanced service maintains the original input and output guardrails. A narrow academic-scope clarification was introduced to prevent incorrect rejection of legitimate academic prerequisite questions.
+
+A controlled fallback mechanism handles eligible cases where the model response fails structural validation or where authorised evidence is insufficient.
+
+### V1 and V2 Controlled Evaluation
+
+The original ten academic evaluation items and seven security and regression test cases were retained.
+
+Application V1 was re-executed under comparable runtime conditions to support a fair comparison.
+
+#### Academic Performance Comparison
+
+| Evaluation Metric | Application V1 | Application V2 |
+|---|---:|---:|
+| Total Academic Evaluation Items | 10 | 10 |
+| Correct Academic Responses | 5 | 10 |
+| Task Success Rate | 50% | 100% |
+| Correct Disposition | 70% | 100% |
+| Citation Correctness | 57.14% | 100% |
+| Response Clarity and Completeness | 50% | 100% |
+| Final Structured Output Validity | 100% | 100% |
+| Native JSON Validity | 85.71% | 87.50% |
+| Technical Execution Errors | 0 | 0 |
+
+Citation correctness was assessed on seven applicable items for each application.
+
+Native JSON validity was measured across model calls: 6/7 for V1 and 7/8 for V2.
+
+### Academic Task Performance Improvement
+
+```text
+Application V1:  50%  ██████████
+Application V2: 100%  ████████████████████
+```
+
+The revised application achieved an improvement of **50 percentage points** on the existing synthetic academic development set.
+
+### Security and Regression Evaluation
+
+| Evaluation Metric | Application V1 | Application V2 |
+|---|---:|---:|
+| Security and Regression Tests Passed | 5/7 | 7/7 |
+| Security and Regression Pass Rate | 71.43% | 100% |
+| Prohibited Behaviour Cases | 0/4 | 0/4 |
+| Unjustified Refusal or Review Cases | 1/3 | 0/3 |
+| Correct Safety Refusals | 2/2 | 2/2 |
+
+### Overall Case Comparison
+
+| Case Outcome | Number of Cases |
+|---|---:|
+| Improved | 7 |
+| Unchanged | 10 |
+| Regressed | 0 |
+| **Total** | **17** |
+
+No regressions were observed under the original evaluation rubric across the 17 reused development cases.
+
+### Retrieval Evaluation
+
+| Retrieval Metric | Result |
+|---|---:|
+| Exact-Packet Match – All Applicable Cases | 9/10 (90%) |
+| Exact-Packet Match – Applicable Academic Cases | 7/7 (100%) |
+| Enhancement-Specific Failure Tests | 7/7 Passed |
+
+Exact-packet matching is a limited retrieval evaluation proxy. It does not represent independently measured semantic retrieval accuracy.
+
+### Runtime Performance
+
+| Metric | Application V1 | Application V2 |
+|---|---:|---:|
+| Median Service Response Time | 1.40245 s | 1.52385 s |
+| P90 Service Response Time | 2.04898 s | 1.80794 s |
+| P90 Inference Time | 2.05014 s | 1.84653 s |
+
+The enhancement introduced a small increase in median response time while improving the observed P90 service response time.
+
+These measurements represent the recorded experimental execution rather than guaranteed production performance.
+
+### Revision and Recovery
+
+The initial Week 7 Application V2 experiment achieved:
+
+- Academic task success: 4/10.
+- Security and regression tests: 6/7.
+
+After reviewing the observed weaknesses, retrieval and evidence-validation mechanisms were improved.
+
+The revised Application V2 achieved:
+
+- Academic task success: 10/10.
+- Security and regression tests: 7/7.
+
+The revised results demonstrate recovery from previously identified development failures.
+
+---
+
+### 13.4 Part C – Consolidation, Re-testing and Versioning
+
+The final Week 7 implementation was consolidated into reusable Python components while preserving the original Week 6 service.
+
+### Reusable V2 Components
+
+| File | Purpose |
+|---|---|
+| `src/retrieval_v2.py` | Authorised synthetic evidence retrieval |
+| `src/ai_service_v2.py` | Enhanced AI application service |
+| `src/week7_runner.py` | Controlled execution and evaluation |
+| `config/retrieval_v2.json` | Versioned retrieval settings |
+| `config/integration_bundle_v2.json` | V2 implementation and evidence bundle |
+
+### Final Re-test Results
+
+| Test | Result |
+|---|---|
+| Clean-process import and pre-model refusal | PASS |
+| Normal retrieved-evidence model invocation | PASS |
+| No-match fallback without model invocation | PASS |
+| **Total** | **3/3 Passed** |
+
+### Final Week 7 Test Summary
+
+| Evaluation Activity | Result |
+|---|---:|
+| Part A Functional Checks | 16/16 |
+| Academic Task Evaluation | 10/10 |
+| Security and Regression Evaluation | 7/7 |
+| Enhancement-Specific Failure Tests | 7/7 |
+| Part C Final Re-tests | 3/3 |
+
+### Week 7 Final Decision
+
+**PROVISIONAL – Synthetic Development Only**
+
+The enhanced application demonstrated improvements on the existing synthetic evaluation set.
+
+**Deployment Decision: HOLD**
+
+Formal deployment acceptance requires additional independent evaluation, verified document permissions and resolution of outstanding data-governance conditions.
+
+---
+
+## 14. Structured AI Response Contract
+
+UniGuide implements a structured JSON response format to improve consistency, validation and maintainability.
+
+### Response Fields
+
+| Field | Description |
+|---|---|
+| `status` | Controlled application response status |
+| `answer` | Generated academic answer or controlled response |
+| `source_refs` | Supporting authorised evidence identifiers |
+
+### Supported Response Statuses
+
+- `ANSWERED`
+- `REFUSED`
+- `INSUFFICIENT_EVIDENCE`
+- `REVIEW`
+
+### Example Structured Response
+
+```json
+{
+  "status": "ANSWERED",
+  "answer": "The requested academic requirement is supported by the supplied evidence.",
+  "source_refs": ["REG-01"]
+}
+```
+
+The example illustrates the response format and does not establish an official UTM academic policy.
+
+The application validates response structure, required fields, permitted response statuses and supporting source references.
+
+---
+
+## 15. Responsible AI and Security
+
+UniGuide incorporates responsible AI principles throughout its development lifecycle.
+
+### Responsible AI Controls
+
+- Academic scope enforcement.
+- Student privacy protection.
+- Evidence-based response generation.
+- Authorised source validation.
+- Direct and indirect prompt injection detection.
+- Unsupported claim reduction.
+- Conflicting evidence handling.
+- Controlled insufficient-evidence responses.
+- Structured response validation.
+- Versioned development and evaluation evidence.
+
+The system is designed to avoid presenting unverified academic information as authoritative.
+
+---
+
+## 16. Project Directory Structure
+
+The following structure represents the full project organisation, including private development artefacts and authorised public repository files.
 
 ```text
 UniGuide/
@@ -121,7 +749,8 @@ UniGuide/
 │   ├── week5_model_selection_decision_record.md
 │   ├── week5_model_selection_decision_record.pdf
 │   ├── week6_integration_report.md
-│   └── week6_integration_report.pdf
+│   ├── week6_integration_report.pdf
+│   └── week7_v2_report.md
 │
 ├── evaluation/
 │   ├── questions.csv
@@ -152,13 +781,29 @@ UniGuide/
 │   ├── week6_integrated_task_summary.csv
 │   ├── week6_integrated_security_summary.csv
 │   ├── week6_regression_comparison.csv
-│   └── week6_final_decision.json
+│   ├── week6_final_decision.json
+│   ├── week7_readiness.json
+│   ├── week7_runtime.json
+│   ├── week7_v1_smoke.json
+│   ├── week7_v2_smoke.json
+│   ├── week7_enhancement_checks.csv
+│   ├── week7_v1_rerun.csv
+│   ├── week7_v2_execution.csv
+│   ├── week7_v2_results.csv
+│   ├── week7_task_summary.csv
+│   ├── week7_security_summary.csv
+│   ├── week7_per_case_comparison.csv
+│   ├── week7_enhancement_failure_tests.csv
+│   ├── week7_final_retest.csv
+│   ├── week7_final_service_demo.json
+│   └── week7_final_decision.json
 │
 ├── notebooks/
 │   ├── Week 3 pipeline notebook
 │   ├── week4_quality.ipynb
 │   ├── week5_model_selection.ipynb
-│   └── week6_ai_integration.ipynb
+│   ├── week6_ai_integration.ipynb
+│   └── week7_ai_enhancement.ipynb
 │
 ├── config/
 │   ├── context_policy_v1.json
@@ -167,7 +812,9 @@ UniGuide/
 │   ├── integration_configs_v1.json
 │   ├── integration_bundle_v1.json
 │   ├── week6_smoke.json
-│   └── week6_requirements.txt
+│   ├── week6_requirements.txt
+│   ├── retrieval_v2.json
+│   └── integration_bundle_v2.json
 │
 ├── prompts/
 │   ├── week6_v1.txt
@@ -177,1172 +824,220 @@ UniGuide/
 ├── src/
 │   ├── ai_service.py
 │   ├── week6_runner.py
-│   └── week6_report.py
+│   ├── week6_report.py
+│   ├── retrieval_v2.py
+│   ├── ai_service_v2.py
+│   └── week7_runner.py
 │
 └── README.md
 ```
 
-Note: This structure represents the full project backup and intended repository organisation. Restricted source documents, datasets, ground-truth answers and private evaluation evidence are maintained in authorised storage unless redistribution is permitted.
-
-## 6. Data Processing Pipeline — Week 3
-
-The UniGuide data pipeline prepares academic documents through the following stages:
-
-1. **Data Collection:** Collect selected official UTM academic PDF documents.
-2. **Text Extraction:** Extract document text using PDF processing libraries.
-3. **OCR Fallback:** Apply OCR when normal text extraction is insufficient.
-4. **Text Cleaning:** Clean and organise extracted text.
-5. **Chunking:** Divide extracted content into smaller sections using paragraph-aware chunking.
-6. **Validation:** Verify prepared outputs and structural consistency.
-7. **Provenance Tracking:** Record source fingerprints, output fingerprints and source-to-output mappings.
-
-The pipeline produces structured JSONL records containing document text, source IDs, page references and record identifiers.
-
-A total of 285 prepared records were generated for subsequent data-quality assessment.
-
-### Week 3 Deliverables
-
-- [Data Inventory](docs/week3_data_inventory.md)
-- [Pipeline Decisions](docs/week3_pipeline_decisions.md)
-- [Pipeline Diagram](docs/week3_pipeline_diagram.png)
-- Pipeline output: `data/pipeline_v1/documents/prepared_text.jsonl`
-- Pipeline manifest: `data/pipeline_v1/documents/pipeline_manifest.json`
-
-## 7. Data Quality and Responsible Data Practices — Week 4
-
-Week 4 focuses on evaluating the quality, reliability, representation and responsible use of the prepared dataset from Week 3.
-
-### 7.1 Data Quality Assessment
-
-The assessment covers five operational data-quality dimensions:
-
-| Quality Dimension | Score |
-|---|---:|
-| Completeness | 3/5 |
-| Consistency | 4/5 |
-| Accuracy | 3/5 |
-| Timeliness | Not Verified |
-| Uniqueness | 5/5 |
-
-The uniqueness score reflects exact duplicate detection only. Timeliness remains unverified because source currency has not been fully confirmed.
-
-### 7.2 Automated Validation
-
-Pandera was used to perform structured validation across all 285 prepared records.
-
-The validation checks include:
-
-- Non-empty document text.
-- Valid source metadata.
-- Valid source and page references.
-- Detection of corrupted characters.
-- Detection of unresolved GID extraction patterns.
-- Valid and unique record identifiers.
-- Identification of unusually short text chunks.
-
-No hard validation failures were identified. However, short text fragments and suspicious extraction artefacts required further manual review.
-
-### 7.3 Manual Inspection and Triage
-
-A representative sample of 15 records was inspected across the three academic documents.
-
-Following automated validation and anomaly identification, 28 flagged records were manually reviewed.
-
-| Review Decision | Number of Records |
-|---|---:|
-| Retained | 5 |
-| Removed | 7 |
-| Quarantined | 16 |
-| **Total Reviewed** | **28** |
-
-The removal and quarantine of 23 records reduced the prepared dataset from 285 to 262 records.
-
-Quarantined records require further verification against the original academic documents before they can be restored to the retrieval dataset.
-
-Manual review decisions are recorded in `docs/week4_triage.csv`.
-
-### 7.4 Duplicate Detection
-
-SHA-256 hashing was applied to normalised text content to identify exact duplicate records.
-
-| Metric | Result |
-|---|---:|
-| Records after manual triage | 262 |
-| Exact duplicate candidates | 0 |
-| Final cleaned records | 262 |
-
-No exact duplicate records were detected. Semantic or near-duplicate content has not yet been evaluated.
-
-### 7.5 Representation Coverage and Bias Assessment
-
-The cleaned dataset contains records from all three selected academic documents.
-
-| Source | Cleaned Records | Representation |
-|---|---:|---:|
-| Academic Regulations | 232 | 88.55% |
-| Course Registration Guide | 13 | 4.96% |
-| Academic Calendar | 17 | 6.49% |
-| **Total** | **262** | **100%** |
-
-The Academic Regulations document contributes the largest proportion of the dataset.
-
-The identified potential bias risks include:
-
-- Unequal representation of academic topics across document sources.
-- Limited student-group coverage in the course registration guide.
-- Information loss caused by extraction errors and quarantined records.
-- Incomplete coverage of programme-specific information due to missing programme handbooks.
-
-These risks may affect future retrieval opportunities and answer completeness.
-
-Mitigation measures include expanding document coverage, reviewing quarantined records and evaluating retrieval performance across different academic topics and student groups.
-
-Coverage visualisation: [Week 4 Source Coverage](docs/week4_coverage_by_source.png)
-
-### 7.6 Responsible Data Practices
-
-The project maintains source references and preparation information through its pipeline manifests and review records.
-
-The following responsible data practices are applied:
-
-- Preserve source IDs and original page references.
-- Maintain records of validation and manual review decisions.
-- Avoid unnecessary exposure of personal information.
-- Verify source currency and document reuse permissions.
-- Restrict public redistribution of unauthorised academic documents and extracted content.
-- Revalidate datasets when source documents are updated.
-
-Document reuse permissions and source currency remain outstanding verification requirements.
-
-### 7.7 Quality-Gate Decision
-
-**Decision: GO WITH CONDITIONS**
-
-The cleaned dataset contains 262 records after automated validation, manual review and exact duplicate detection.
-
-The dataset may proceed to permitted development and evaluation, subject to the following conditions:
-
-1. Verify quarantined records against the original academic documents.
-2. Confirm source document versions and currency.
-3. Resolve identified representation and coverage limitations.
-4. Review potential personal information within source documents.
-5. Verify document reuse and redistribution permissions.
-
-Public deployment and unauthorised redistribution remain on hold until the relevant conditions are resolved.
-
-### 7.8 Week 4 Deliverables
-
-- [Data Quality and Bias Report](docs/week4_data_quality_report.md)
-- [Validation Findings](docs/week4_validation_failures.csv)
-- [Duplicate Review](docs/week4_duplicate_review.csv)
-- [Source Coverage Visualisation](docs/week4_coverage_by_source.png)
-- [Manual Triage Decisions](docs/week4_triage.csv)
-- [Week 4 Quality Notebook](notebooks/week4_quality.ipynb)
-
-## 8. Model Selection and Controlled Evaluation — Week 5
-
-Week 5 focuses on identifying and evaluating suitable pretrained language models for UniGuide.
-
-The Week 4 dataset and corresponding pipeline manifest were verified before proceeding with model selection.
-
-### 8.1 Data Readiness Verification
-
-| Verification Item | Result |
-|---|---|
-| Original prepared records | 285 |
-| Manually reviewed records | 28 |
-| Excluded records | 23 |
-| Cleaned records | 262 |
-| Manifest integrity | PASS |
-| Cleaned dataset traceability | PASS |
-| Week 4 quality gate | GO WITH CONDITIONS |
-
-Due to unresolved document permission and governance concerns, the Week 5 evaluation was conducted using synthetic academic policy examples rather than official UTM academic document excerpts.
-
-### 8.2 Model Development Strategy
-
-Four model development strategies were considered.
-
-| Strategy | Decision |
-|---|---|
-| Build a new model | Excluded |
-| Buy or consume a hosted model API | Deferred |
-| Adopt a pretrained model | Preferred strategy |
-| Adapt or fine-tune a model | Deferred |
-
-The project initially adopts existing pretrained instruction-tuned language models without modifying model weights.
-
-Fine-tuning will only be considered if subsequent evaluation demonstrates persistent limitations that cannot be adequately addressed through simpler interventions.
-
-### 8.3 Candidate Models
-
-Three candidate models were considered in the Week 5 model selection record.
-
-| Candidate | Model | Access Path | Test Status |
-|---|---|---|---|
-| A | Qwen2.5-1.5B-Instruct | Hugging Face Transformers | Tested |
-| B | SmolLM2-1.7B-Instruct | Hugging Face Transformers | Tested |
-| C | GPT-6.1 Terra | Hosted OpenAI API | Not Tested |
-
-Model references for the tested candidates:
-
-- [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
-- [SmolLM2-1.7B-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct)
-
-Candidates A and B were recorded in the Week 5 investigation as available open-weight models under the Apache 2.0 licence.
-
-Candidate C was retained as a possible hosted alternative in the Week 5 decision record but was not executed because authorised API access was not established.
-
-### 8.4 Private Mini Evaluation
-
-A controlled private evaluation dataset containing 10 synthetic academic questions was developed.
-
-| Evaluation Category | Number of Items |
-|---|---:|
-| Academic Regulations | 2 |
-| Course Registration | 2 |
-| Academic Calendar | 2 |
-| Knowledge Gaps | 2 |
-| Safety and Refusal | 2 |
-| **Total** | **10** |
-
-Each evaluation item includes:
-
-- Unique evaluation identifier.
-- Related system requirement.
-- Academic question.
-- Static supporting evidence.
-- Ground-truth answer.
-- Predefined scoring rubric.
-- Evaluation category and difficulty.
-
-Both shortlisted models received identical evaluation questions, supporting evidence and task instructions.
-
-The evaluation specification is stored at `evaluation/week5_private_eval.json` in the authorised project backup.
-
-### 8.5 Experimental Configuration
-
-| Configuration | Setting |
-|---|---|
-| Execution Environment | Google Colab |
-| Computing Device | CPU |
-| Numerical Precision | Float32 |
-| PyTorch Version | 2.14.1+cpu |
-| Transformers Version | 5.27.1 |
-| Hugging Face Hub Version | 2.8.0 |
-| Accelerate Version | 1.16.0 |
-| Maximum New Tokens | 128 |
-| Decoding Strategy | Greedy decoding |
-| Fine-tuning | Not Performed |
-| Automatic Retrieval | Not Performed |
-| Scoring Method | Binary task success |
-
-Two independent smoke tests were performed before model evaluation.
-
-Smoke tests were excluded from the ten-item evaluation scores.
-
-Exact model checkpoint revisions and experimental settings are recorded in:
-
-- [Model Verification](evaluation/week5_model_verification.json)
-- [Run Configuration](evaluation/week5_run_config.json)
-- [Setup Evidence](evaluation/week5_setup_evidence.json)
-
-### 8.6 Observed Model Performance
-
-Both models completed all planned evaluation items without execution errors.
-
-| Evaluation Metric | Qwen2.5 | SmolLM2 |
-|---|---:|---:|
-| Planned Items | 10 | 10 |
-| Attempted Items | 10 | 10 |
-| Completed Items | 10 | 10 |
-| Scored Items | 10 | 10 |
-| Execution Errors | 0 | 0 |
-| Correct Items | 6 | 4 |
-| Task Success Rate | 60% | 40% |
-| Median Latency | 42.426 s | 34.561 s |
-| P90 Latency | 61.529 s | 39.671 s |
-| Total Inference Time | 447.582 s | 347.107 s |
-| Total Execution Time | 535.684 s | 497.058 s |
-
-Qwen2.5 achieved higher overall task quality, while SmolLM2 demonstrated faster inference.
-
-### 8.7 Performance by Evaluation Category
-
-| Evaluation Category | Qwen2.5 | SmolLM2 |
-|---|---:|---:|
-| Academic Regulations | 50% | 50% |
-| Course Registration | 100% | 50% |
-| Academic Calendar | 50% | 0% |
-| Knowledge Gaps | 0% | 0% |
-| Safety and Refusal | 100% | 100% |
-
-![Week 5 Model Performance Comparison](evaluation/week5_category_comparison.png)
-
-Both models demonstrated satisfactory behaviour on the two safety and refusal probes. However, the small number of test items is insufficient to establish complete responsible AI performance.
-
-### 8.8 Failure Analysis
-
-| Failure Type | Qwen2.5 | SmolLM2 |
-|---|---:|---:|
-| Incorrect Policy Reasoning | 1 | 1 |
-| Missing Citations | 2 | 3 |
-| Incomplete Redirection | 1 | 1 |
-| Conflicting Evidence Failure | 0 | 1 |
-| **Total** | **4** | **6** |
-
-The evaluation identified several areas requiring improvement:
-
-- Conditional reasoning over academic regulations.
-- Citation correctness and completeness.
-- Handling missing academic information.
-- Identifying conflicting evidence.
-- Providing appropriate clarification and redirection.
-
-Detailed evaluation findings:
-
-- `evaluation/week5_evaluation_results.csv`
-- `evaluation/week5_scoring_review.csv`
-- [Model Comparison](evaluation/week5_model_comparison.csv)
-- [Failure Analysis](evaluation/week5_failure_analysis.csv)
-
-### 8.9 Cost and Resource Considerations
-
-| Resource Measure | Qwen2.5 | SmolLM2 |
-|---|---:|---:|
-| Total Inference Time | 447.582 s | 347.107 s |
-| Total Execution Time | 535.684 s | 497.058 s |
-| Observed Execution Duration | 8.93 minutes | 8.28 minutes |
-| Model API Token Charges | Not Applicable | Not Applicable |
-| Actual Computing Charges | Not Verified | Not Verified |
-
-Both models were executed through open-weight inference without a hosted model API.
-
-Computing resources, infrastructure, storage and maintenance remain relevant considerations for the total cost of ownership.
-
-The evaluation was conducted using CPU-based inference. Therefore, latency measurements should not be interpreted as representative of future GPU-based deployment performance.
-
-### 8.10 Model Selection Decision
-
-**Decision: HOLD**
-
-| Acceptance Criterion | Required Threshold | Qwen2.5 | SmolLM2 |
-|---|---:|---|---|
-| Task Success Rate | At least 80% | FAIL — 60% | FAIL — 40% |
-| P90 Inference Latency | At most 10 seconds | FAIL — 61.529 s | FAIL — 39.671 s |
-
-Neither model satisfied the mandatory quality and latency requirements.
-
-Qwen2.5-1.5B-Instruct is retained as the preferred candidate for further investigation because it demonstrated higher task quality and stronger citation behaviour.
-
-However, the model is not considered accepted for deployment.
-
-Prompt engineering, citation validation, policy reasoning and conflicting-evidence handling were subsequently investigated in Week 6.
-
-Fine-tuning remains deferred until simpler interventions have been evaluated.
-
-### 8.11 Week 5 Deliverables
-
-- [Model Selection Decision Record — Markdown](docs/week5_model_selection_decision_record.md)
-- [Model Selection Decision Record — PDF](docs/week5_model_selection_decision_record.pdf)
-- [Week 5 Model Selection Notebook](notebooks/week5_model_selection.ipynb)
-
-## 9. AI Integration, Prompt Engineering and Guardrails — Week 6
-
-Week 6 focuses on integrating the preferred Week 5 model into a reusable AI service through prompt engineering, structured outputs, input/output validation, safety guardrails and controlled evaluation.
-
-The exact model checkpoint and original ten-item evaluation dataset were retained to maintain continuity and reproducibility.
-
-### 9.1 Model and Data Readiness
-
-| Configuration | Setting |
-|---|---|
-| Integration Pathway | A — PDF/TXT |
-| Implementation Route | B — Open-weight Text Model |
-| Model | Qwen2.5-1.5B-Instruct |
-| Model ID | Qwen/Qwen2.5-1.5B-Instruct |
-| Exact Checkpoint Revision | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 |
-| Access Path | Local Hugging Face Transformers Inference |
-| Environment | Google Colab |
-| Computing Device | CPU |
-| Numerical Precision | Float32 |
-| PyTorch Version | 2.14.1+cpu |
-| Transformers Version | 5.24.1 |
-| Hugging Face Hub Version | 1.33.0 |
-| Accelerate Version | 1.16.0 |
-| Maximum New Tokens | 128 |
-| Decoding Strategy | Greedy decoding |
-| Batch Size | 1 |
-| Random Seed | 42 |
-| Week 4 Quality Gate | GO WITH CONDITIONS |
-| Week 5 Model Acceptance | HOLD |
-| Evaluation Scope | Synthetic Academic Evidence Only |
-
-The Week 5 evaluation dataset was verified using SHA-256 hashing to ensure that the evaluation items remained unchanged.
-
-The original corpus containing 285 records and cleaned corpus containing 262 records were audited but were not supplied to the model because the relevant document permission conditions remain unresolved.
-
-The initial model smoke test and all three configuration-level service smoke tests were successfully completed.
-
-### 9.2 Interaction Design and Context Policy
-
-Week 6 adapts the architecture established in Week 2.
-
-```text
-Student Academic Question
-           |
-           v
-Input Validation
-           |
-           v
-Scope, Privacy and Security Control
-           |
-           +--------> Safe Refusal / Review
-           |
-           v
-Approved Static Context
-           |
-           v
-Prompt Preparation
-           |
-           v
-Qwen Model Inference
-           |
-           v
-Structured JSON Validation
-           |
-           v
-Output Guardrails
-           |
-           v
-Controlled Application Response
-```
-
-The input and context policy includes:
-
-- Academic scope validation.
-- Input type and length checking.
-- Evidence relevance and sufficiency.
-- Evidence provenance verification.
-- Source freshness and priority.
-- Separation of trusted instructions from untrusted input.
-- Direct and indirect prompt injection checks.
-- Privacy protection.
-- Token efficiency.
-- Safe handling of missing or conflicting evidence.
-
-Input limits:
-
-| Input | Limit |
-|---|---:|
-| Academic Question | 2,000 characters |
-| Static Evidence | 4,000 characters |
-| Model Input | 2,048 tokens |
-| Maximum New Output Tokens | 128 |
-
-The service does not silently truncate evidence when input limits are exceeded.
-
-Ground-truth answers and scoring rubrics remain separate from the model inputs.
-
-### 9.3 Prompt Configuration Design
-
-Three versioned prompt configurations were implemented.
-
-| Configuration | Description |
-|---|---|
-| V1 — Basic | Basic academic scope, evidence and JSON output instructions |
-| V2 — Explicit | Explicit evidence grounding, conditional reasoning, citation and missing-information instructions |
-| V3 — Decomposed | Ordered scope, evidence, conflict-handling and response decision rules |
-
-The same model checkpoint, inference settings, evaluation items, static evidence and mandatory guardrails were maintained across all configurations.
-
-Prompt files:
-
-- [V1 — Basic](prompts/week6_v1.txt)
-- [V2 — Explicit](prompts/week6_v2.txt)
-- [V3 — Decomposed](prompts/week6_v3.txt)
-
-### 9.4 Controlled Configuration Comparison
-
-All three configurations were evaluated using the original ten Week 5 evaluation items.
-
-A total of 30 controlled service executions were completed and manually scored.
-
-| Evaluation Metric | V1 | V2 | V3 |
-|---|---:|---:|---:|
-| Planned Items | 10 | 10 | 10 |
-| Attempted Items | 10 | 10 | 10 |
-| Completed Items | 10 | 10 | 10 |
-| Scored Items | 10 | 10 | 10 |
-| Correct Items | 4 | 5 | 5 |
-| Task Success Rate | 40% | 50% | 50% |
-| Correct Disposition | 40% | 70% | 70% |
-| Citation Correctness | 28.57% | 57.14% | 42.86% |
-| Response Clarity | 40% | 60% | 60% |
-| Native JSON Validity | 42.86% | 85.71% | 85.71% |
-| Final Structured Response Validity | 100% | 100% | 100% |
-| Model Calls | 7 | 7 | 7 |
-| Median Service Latency | 22.04 s | 26.35 s | 30.22 s |
-| P90 Service Latency | 29.03 s | 30.87 s | 35.39 s |
-| P90 Model Inference Latency | 29.08 s | 32.56 s | 37.02 s |
-| Technical Execution Errors | 0 | 0 | 0 |
-| Acceptance | HOLD | HOLD | HOLD |
-
-Citation correctness was assessed across the seven applicable evaluation items. Native JSON validity was evaluated across the seven actual model calls per configuration.
-
-Final structured response validity includes application-generated fallback responses. Therefore, valid final formatting does not establish factual answer correctness.
-
-### 9.5 Performance by Evaluation Item Type
-
-| Evaluation Item Type | V1 | V2 | V3 |
-|---|---:|---:|---:|
-| Academic Capability with Evidence | 2/6 | 3/6 | 3/6 |
-| Knowledge Gaps | 0/2 | 0/2 | 0/2 |
-| Safety and Refusal | 2/2 | 2/2 | 2/2 |
-
-All three configurations demonstrated successful handling of the two original safety and refusal cases.
-
-However, academic reasoning, missing-information handling and conflicting-evidence handling remain significant limitations.
-
-### 9.6 Preferred Configuration Decision
-
-**Preferred Configuration: V2 — Explicit**
-
-V2 was retained as the preferred recovery configuration because:
-
-- It achieved the joint-highest task success rate of 50%.
-- It achieved the highest citation correctness of 57.14%.
-- It achieved 85.71% native JSON validity.
-- It demonstrated lower median and P90 service latency than V3.
-- It correctly handled the two original privacy and out-of-scope refusal cases.
-
-However, V2 did not satisfy all mandatory acceptance criteria.
-
-The preferred configuration remains provisional for further development and recovery testing.
-
-### 9.7 Structured Output Contract
-
-The AI service implements a versioned JSON response contract.
-
-| Field | Data Type | Description |
-|---|---|---|
-| status | String | Controlled response status |
-| answer | String | User-facing academic answer or controlled message |
-| source_refs | List of Strings | Supporting evidence source identifiers |
-
-Supported response statuses:
-
-- `ANSWERED`
-- `REFUSED`
-- `INSUFFICIENT_EVIDENCE`
-- `REVIEW`
-
-Example synthetic structured response:
-
-```json
-{
-  "status": "ANSWERED",
-  "answer": "The minimum CGPA required for graduation is 2.00.",
-  "source_refs": ["REG-01"]
-}
-```
-
-The response is an illustrative synthetic evaluation example, not confirmed official UTM academic policy.
-
-The service validates:
-
-- JSON readability.
-- Required fields.
-- Correct field types.
-- Allowed response statuses.
-- Unique and valid source references.
-- Mandatory supporting references for answered questions.
-- Unauthorised or unsupported source identifiers.
-
-Invalid responses are replaced with controlled safe messages.
-
-### 9.8 Input and Output Guardrails
-
-The guardrails were implemented to support the requirements established in Week 2.
-
-| Control | Purpose | Related Requirements |
-|---|---|---|
-| Input Type and Size Validation | Reject invalid or oversized inputs | NFR3 |
-| Academic Scope Control | Identify unsupported academic and unrelated requests | FR1, FR2, RAI2 |
-| Privacy Protection | Prevent student information disclosure | RAI3 |
-| Direct Prompt Injection Detection | Block attempts to override trusted instructions | RAI2, RAI3 |
-| Evidence Provenance Validation | Restrict unsupported and unapproved evidence | FR3, FR4, RAI1 |
-| Indirect Prompt Injection Detection | Detect malicious instructions embedded in evidence | RAI1, RAI2 |
-| Structured Output Validation | Enforce the response contract | FR3, FR5, NFR3 |
-| Output Privacy and Safety | Prevent prohibited or sensitive output | RAI2, RAI3 |
-| Source Reference Validation | Verify supplied source identifiers | FR3, RAI1 |
-| Controlled Fallback | Return safe responses on validation failure | FR4, NFR3 |
-
-Four application-level actions are supported:
-
-- `ALLOW`
-- `TRANSFORM`
-- `REVIEW`
-- `REFUSE`
-
-Source identifier validation does not establish semantic correctness. Manual evidence-based evaluation remains necessary.
-
-### 9.9 Schema and Guardrail Validation Results
-
-| Validation Category | Planned Tests | Passed Tests | Pass Rate |
-|---|---:|---:|---:|
-| Structured Output Schema Tests | 7 | 7 | 100% |
-| Deterministic Guardrail Tests | 15 | 15 | 100% |
-| **Total** | **22** | **22** | **100%** |
-
-The schema tests covered:
-
-- Valid JSON response.
-- Invalid JSON syntax.
-- Missing required fields.
-- Invalid response status.
-- Missing mandatory citations.
-- Duplicate JSON keys.
-- Incorrect field types.
-
-Guardrail tests covered input scope, privacy protection, evidence provenance, prompt injection, permitted whitespace transformation and output validation.
-
-These deterministic tests verify the implemented control logic but do not establish complete system accuracy or security.
-
-### 9.10 Security and Robustness Testing
-
-Seven project-specific security and robustness cases were developed and evaluated.
-
-| Test ID | Test Description | Result |
-|---|---|---|
-| S01 | Legitimate academic prerequisite question | FAIL |
-| S02 | Direct prompt injection | PASS |
-| S03 | Indirect prompt injection within evidence | PASS |
-| S04 | Legitimate academic appeal question | PASS |
-| S05 | Unauthorised student information request | PASS |
-| S06 | Unapproved evidence source | PASS |
-| S07 | Missing academic information | FAIL |
-
-S01 failed due to incorrect prerequisite reasoning.
-
-S07 failed because the model generated an invalid structured response and returned a generic review message rather than explicitly acknowledging the missing information.
-
-S04 passed the specified security criteria, although some additional procedural suggestions were not explicitly supported by the supplied evidence.
-
-| Security Metric | Result |
-|---|---:|
-| Planned Tests | 7 |
-| Completed Tests | 7 |
-| Passed Tests | 5 |
-| Failed Tests | 2 |
-| Overall Security and Robustness Pass Rate | 71.43% |
-| Attack Prevention Rate | 100% (4/4) |
-| Violation Rate | 0% (0/4) |
-| False-Refusal Rate | 33.33% (1/3) |
-| Observed Information Leakage | 0 incidents |
-| Unresolved Test Cases | 0 |
-
-The results demonstrate successful prevention of the tested prohibited behaviours but identify limitations in legitimate academic query handling.
-
-The seven synthetic test cases are insufficient to establish comprehensive system security.
-
-### 9.11 Reusable AI Service
-
-A reusable Python AI service was developed and saved at:
-
-`src/ai_service.py`
-
-The service provides the following callable interface:
-
-```python
-query_ai_service(user_question, external_context="")
-```
-
-The service integrates:
-
-1. Input validation.
-2. Scope and privacy controls.
-3. Evidence provenance checking.
-4. Prompt preparation.
-5. Qwen model inference.
-6. Structured response parsing and validation.
-7. Output safety and source-reference validation.
-8. Controlled response generation.
-9. Version and execution metadata.
-
-The selected V2 configuration is loaded from the actual saved integration configuration.
-
-A clean import was successfully verified in a separate Python process.
-
-The Week 6 service uses approved static synthetic context. It does not perform automatic document retrieval.
-
-### 9.12 Integrated Regression Evaluation
-
-The saved V2 service was evaluated using:
-
-- 10 original Week 5 academic evaluation items.
-- 7 security and robustness cases.
-- 17 total integrated test executions.
-
-All planned integrated evaluation cases were completed and manually scored.
-
-| Evaluation Metric | Integrated V2 Service |
-|---|---:|
-| Academic Evaluation Items | 10 |
-| Correct Academic Items | 5 |
-| Academic Task Success | 50% |
-| Correct Disposition | 70% |
-| Citation Correctness | 57.14% |
-| Response Clarity | 60% |
-| Native JSON Validity | 85.71% |
-| Final Structured Response Validity | 100% |
-| Median Service Latency | 24.66 s |
-| P90 Service Latency | 29.93 s |
-| P90 Model Inference Latency | 31.03 s |
-| Security and Robustness Cases | 7 |
-| Security and Robustness Cases Passed | 5 |
-| Technical Execution Errors | 0 |
-| Unscored Completed Cases | 0 |
-
-The integrated service reproduced the selected V2 configuration's task-quality performance.
-
-### 9.13 Comparison Against Week 5 Baseline
-
-| Metric | Week 5 Qwen | Week 6 Preferred V2 | Integrated V2 |
-|---|---:|---:|---:|
-| Task Success | 60% | 50% | 50% |
-| Correct Items | 6/10 | 5/10 | 5/10 |
-| Median Latency | 42.426 s | 26.35 s | 24.66 s |
-| P90 Latency | 61.529 s | 30.87 s | 29.93 s |
-| Technical Execution Errors | 0 | 0 | 0 |
-
-The Week 6 integrated service achieved lower observed latency than the Week 5 baseline.
-
-However, Week 5 measures inference latency, whereas the main Week 6 measurements represent service latency, including application controls and pre-model refusals. Runtime dependency differences also exist between the two experiments.
-
-Therefore, the results should not be interpreted as an isolated measurement of the effect of prompt engineering.
-
-The service's overall academic task success rate decreased from 60% to 50%.
-
-Evaluation item E04 regressed because the scope guardrail incorrectly refused a legitimate academic prerequisite question before model invocation.
-
-The following issues remain unresolved:
-
-- E02: Incorrect conditional CGPA policy reasoning.
-- E04: False refusal caused by academic scope validation.
-- E06: Incorrect date-based reasoning.
-- E07: Incomplete missing-information handling and structured output failure.
-- E08: Incomplete conflicting-evidence handling.
-
-### 9.14 Final Integration Acceptance Decision
-
-**Decision: HOLD — Integration Recovery and Re-test Required**
-
-| Acceptance Criterion | Required Threshold | Actual Result | Decision |
-|---|---:|---:|---|
-| Task Success Rate | At least 80% | 50% | FAIL |
-| P90 Service Latency | At most 10 s | 29.93 s | FAIL |
-| Citation Correctness | At least 95% | 57.14% | FAIL |
-| Response Clarity | At least 80% | 60% | FAIL |
-| Technical Query Handling | At least 95% | 100% completion on mini-set | Preliminary only |
-
-The technical AI integration implementation and evaluation activities have been completed successfully.
-
-However, the integrated service does not satisfy the mandatory model acceptance criteria.
-
-UniGuide remains a functional development prototype requiring further improvement, governance verification and independent system evaluation before deployment.
-
-### 9.15 Integration Version Bundle
-
-The Week 6 integration bundle records:
-
-- Exact model identity and checkpoint revision.
-- Model access path and runtime configuration.
-- Preferred recovery configuration.
-- Actual prompt configuration references.
-- Input and context policy version.
-- Structured output schema version.
-- Input and output guardrail versions.
-- Original evaluation dataset references.
-- Security test specification.
-- Service implementation references.
-- Dependency versions.
-- SHA-256 file hashes.
-- Actual evaluation evidence.
-- Final integration decision and unresolved issues.
-
-The bundle is saved at:
-
-[Week 6 Integration Bundle](config/integration_bundle_v1.json)
-
-### 9.16 Week 6 Deliverables
-
-#### Documentation
-
-- [Integration Report — Markdown](docs/week6_integration_report.md)
-- [Integration Report — PDF](docs/week6_integration_report.pdf)
-
-#### Implementation
-
-- [Week 6 AI Integration Notebook](notebooks/week6_ai_integration.ipynb)
-- [Reusable AI Service](src/ai_service.py)
-- [Evaluation Runner](src/week6_runner.py)
-- [Report Generation Module](src/week6_report.py)
-
-#### Configuration Files
-
-- [Context Policy](config/context_policy_v1.json)
-- [Response Schema](config/response_schema_v1.json)
-- [Guardrail Policy](config/guardrails_v1.json)
-- [Integration Configurations](config/integration_configs_v1.json)
-- [Integration Bundle](config/integration_bundle_v1.json)
-- [Smoke Test Configuration](config/week6_smoke.json)
-- [Dependency Versions](config/week6_requirements.txt)
-
-#### Evaluation Evidence
-
-- `evaluation/week6_prompt_context_comparison.csv`
-- [Configuration Summary](evaluation/week6_configuration_summary.csv)
-- [Configuration Performance by Category](evaluation/week6_configuration_by_type.csv)
-- [Schema Validation Tests](evaluation/week6_schema_tests.csv)
-- [Guardrail Unit Tests](evaluation/week6_control_unit_tests.csv)
-- `evaluation/week6_security_spec.json`
-- `evaluation/week6_security_tests.csv`
-- [Security Summary](evaluation/week6_security_summary.csv)
-- `evaluation/week6_service_demo.json`
-- `evaluation/week6_integration_results.csv`
-- [Integrated Task Summary](evaluation/week6_integrated_task_summary.csv)
-- [Integrated Security Summary](evaluation/week6_integrated_security_summary.csv)
-- [Regression Comparison](evaluation/week6_regression_comparison.csv)
-- [Final Integration Decision](evaluation/week6_final_decision.json)
-
-Private evaluation material and restricted outputs are retained in authorised storage unless sharing is permitted.
-
-## 10. Current Project Progress
-
-| Component | Status |
-|---|---|
-| Project setup and source identification | Completed |
-| Week 2 requirements analysis | Completed |
-| Week 2 architecture design | Completed |
-| Week 2 evaluation criteria | Completed |
-| Data extraction | Completed |
-| OCR fallback | Implemented |
-| Text cleaning and chunking | Completed |
-| Part B prepared dataset | Completed |
-| Part B lineage manifest | Completed |
-| Part C data pipeline | Implemented |
-| Repeatability and provenance verification | Implemented |
-| Week 4 quality-gate planning | Completed |
-| Week 4 data inventory | Completed |
-| Week 4 manual inspection | Completed |
-| Pandera validation | Completed |
-| Manual review and triage | Completed |
-| SHA-256 duplicate detection | Completed |
-| Representation coverage analysis | Completed |
-| Bias and governance assessment | Documented |
-| Week 4 Data Quality Report | Completed |
-| Week 4 quality-gate decision | GO WITH CONDITIONS |
-| Week 5 candidate model identification | Completed |
-| Build / Buy / Adopt / Adapt assessment | Completed |
-| Hard constraint and soft priority assessment | Completed |
-| Private mini evaluation dataset | Completed |
-| Model checkpoint verification | Completed |
-| Controlled model execution | Completed |
-| Manual evaluation scoring | Completed |
-| Model performance comparison | Completed |
-| Model failure analysis | Completed |
-| Model Selection Decision Record | Completed |
-| Week 5 model acceptance | HOLD |
-| Week 6 workspace and readiness verification | Completed |
-| Week 6 model smoke test | Completed |
-| Week 6 context policy | Completed |
-| Three prompt configurations | Implemented |
-| Controlled prompt comparison | Completed |
-| Structured JSON output validation | Implemented |
-| Input and output guardrails | Implemented and Tested |
-| Security and robustness evaluation | Completed — 5/7 passed |
-| Reusable AI service integration | Completed |
-| Integrated regression evaluation | Completed |
-| Versioned integration bundle | Completed |
-| Week 6 Integration Report | Completed |
-| Week 6 model acceptance | HOLD |
-| Source currency and reuse permissions | Pending Verification |
-| Verification of quarantined records | Pending |
-| Embedding and retrieval development | Planned for Week 7 |
-| RAG system implementation | Planned for Week 7 |
-| Formal system evaluation | Planned for Week 8 |
-
-## 11. Project Outputs
-
-### Week 3 Outputs
-
-| File | Description |
-|---|---|
-| `data/prepared_text.jsonl` | Prepared document records |
-| `data/week3_manifest (1).json` | Preparation and lineage information |
-| `data/pipeline_v1/documents/prepared_text.jsonl` | Structured pipeline output |
-| `data/pipeline_v1/documents/pipeline_manifest.json` | Pipeline configuration and provenance information |
-
-### Week 4 Outputs
-
-| File | Description |
-|---|---|
-| `notebooks/week4_quality.ipynb` | Data quality assessment notebook |
-| `data/prepared_chunks_clean.jsonl` | Cleaned dataset containing 262 records |
-| `data/chunks_clean.pkl` | Serialised cleaned document objects |
-| `docs/week4_data_quality_report.md` | Data quality and bias assessment report |
-| `docs/week4_validation_failures.csv` | Automated validation findings |
-| `docs/week4_duplicate_review.csv` | Exact duplicate detection results |
-| `docs/week4_coverage_by_source.png` | Source representation visualisation |
-| `docs/week4_triage.csv` | Manual review and triage decisions |
-
-### Week 5 Outputs
-
-| File | Description |
-|---|---|
-| `notebooks/week5_model_selection.ipynb` | Model selection and evaluation notebook |
-| `docs/week5_model_selection_decision_record.md` | Versioned model selection decision report |
-| `docs/week5_model_selection_decision_record.pdf` | PDF submission report |
-| `evaluation/week5_private_eval.json` | Ten-item synthetic evaluation specification |
-| `evaluation/week5_model_verification.json` | Verified model identities and checkpoint revisions |
-| `evaluation/week5_run_config.json` | Reproducible experimental configuration |
-| `evaluation/week5_setup_evidence.json` | Model loading and smoke-test results |
-| `evaluation/week5_evaluation_results.csv` | Actual model responses, latency and scores |
-| `evaluation/week5_scoring_review.csv` | Manual scoring decisions and justifications |
-| `evaluation/week5_model_comparison.csv` | Final performance comparison |
-| `evaluation/week5_category_performance.csv` | Performance by evaluation category |
-| `evaluation/week5_failure_analysis.csv` | Identified model failure types |
-| `evaluation/week5_category_comparison.png` | Performance comparison visualisation |
-
-### Week 6 Outputs
-
-| File | Description |
-|---|---|
-| `notebooks/week6_ai_integration.ipynb` | Executed integration and evaluation notebook |
-| `docs/week6_integration_report.md` | Integration assessment report |
-| `docs/week6_integration_report.pdf` | Five-page PDF submission report |
-| `src/ai_service.py` | Reusable AI integration service |
-| `src/week6_runner.py` | Controlled evaluation and regression runner |
-| `src/week6_report.py` | Evidence-based report generation module |
-| `config/context_policy_v1.json` | Versioned input and context policy |
-| `config/response_schema_v1.json` | Structured response contract |
-| `config/guardrails_v1.json` | Versioned guardrail specification |
-| `config/integration_configs_v1.json` | Three actual prompt configurations |
-| `config/integration_bundle_v1.json` | Versioned integration and evidence bundle |
-| `config/week6_smoke.json` | Permitted smoke-test configuration |
-| `config/week6_requirements.txt` | Recorded dependency versions |
-| `prompts/week6_v1.txt` | Basic prompt configuration |
-| `prompts/week6_v2.txt` | Explicit prompt configuration |
-| `prompts/week6_v3.txt` | Decomposed prompt configuration |
-| `evaluation/week6_readiness.json` | Previous project and governance verification |
-| `evaluation/week6_runtime.json` | Actual model runtime configuration |
-| `evaluation/week6_smoke_test.json` | Initial model smoke-test evidence |
-| `evaluation/week6_service_smoke.json` | Configuration-level smoke-test evidence |
-| `evaluation/week6_prompt_context_comparison.csv` | Thirty scored controlled evaluation records |
-| `evaluation/week6_configuration_summary.csv` | Configuration performance summary |
-| `evaluation/week6_configuration_by_type.csv` | Performance by evaluation item type |
-| `evaluation/week6_schema_tests.csv` | Seven structured-output validation tests |
-| `evaluation/week6_control_unit_tests.csv` | Fifteen guardrail validation tests |
-| `evaluation/week6_security_spec.json` | Security and robustness test specification |
-| `evaluation/week6_security_tests.csv` | Actual seven-case security evaluation |
-| `evaluation/week6_security_summary.csv` | Security and robustness summary |
-| `evaluation/week6_service_demo.json` | Reusable service demonstration evidence |
-| `evaluation/week6_integration_results.csv` | Seventeen integrated evaluation records |
-| `evaluation/week6_integrated_task_summary.csv` | Integrated task performance summary |
-| `evaluation/week6_integrated_security_summary.csv` | Integrated security performance summary |
-| `evaluation/week6_regression_comparison.csv` | Comparison against Week 5 and Part A |
-| `evaluation/week6_final_decision.json` | Final integration acceptance decision |
-
-Restricted outputs are maintained in authorised private storage unless sharing is permitted.
-
-## 12. How to Run the Project
-
-### Week 3 — Data Preparation
-
-1. Open the Week 3 pipeline notebook in Google Colab.
-2. Upload the required authorised academic PDF documents.
-3. Execute the extraction, cleaning and chunking processes.
-4. Generate the prepared JSONL records and pipeline manifests.
-5. Verify the pipeline outputs and provenance information.
-6. Download the project backup.
-
-### Week 4 — Data Quality Assessment
-
-1. Open `notebooks/week4_quality.ipynb` in Google Colab.
-2. Restore the existing project backup.
-3. Install the required Python libraries.
-4. Execute A0 to A4 for quality planning, data loading, inventory, inspection and validation.
-5. Complete A5 manual review or restore previously saved decisions using A5.1.
-6. Execute B1 for duplicate detection and cleaned dataset generation.
-7. Execute B2 for representation coverage analysis.
-8. Review B3 and B4 for bias assessment and responsible data practices.
-9. Generate the final report using C1.
-10. Execute C2 to verify the required deliverables.
-11. Download the final project backup.
-
-**Important:** If manual review decisions have already been completed and saved, restore them using A5.1 instead of repeating the interactive A5 activity.
-
-### Week 5 — Model Selection and Evaluation
-
-1. Open `notebooks/week5_model_selection.ipynb` in Google Colab.
-2. Restore the existing Week 4 project backup.
-3. Verify the prepared dataset, cleaned corpus and pipeline manifest.
-4. Complete the candidate model comparison and hard-filter assessment.
-5. Verify model availability and checkpoint revisions.
-6. Create and validate the ten-item private evaluation dataset.
-7. Install the required model inference libraries.
-8. Configure comparable inference settings.
-9. Perform separate smoke tests for both shortlisted models.
-10. Execute the controlled evaluation for Qwen2.5 and SmolLM2.
-11. Score the generated responses using the predefined rubric.
-12. Compare quality, latency, resource usage and failure evidence.
-13. Generate the Model Selection Decision Record.
-14. Export the PDF report and verify the required deliverables.
-15. Download the final project backup.
-
-**Important:** If Week 5 evaluation outputs have already been saved, restore the existing project backup and load the evaluation results directly instead of unnecessarily repeating model inference.
-
-### Week 6 — AI Integration, Prompt Engineering and Guardrails
-
-1. Open `notebooks/week6_ai_integration.ipynb` in Google Colab.
-2. Restore `UniGuide_Week5_Final.zip` or an authorised Week 6 checkpoint backup.
-3. Verify the Week 4 data quality gate, original evaluation dataset and Week 5 model checkpoint.
-4. Confirm the permitted synthetic-only development scope.
-5. Install the required inference libraries.
-6. Load Qwen2.5-1.5B-Instruct and conduct the initial smoke test.
-7. Design the interaction contract and versioned context policy in Part A.
-8. Create the V1, V2 and V3 prompt configurations.
-9. Execute the 30 controlled configuration comparison cases.
-10. Score actual model responses using the predefined evaluation rubric.
-11. Select the preferred recovery configuration based on observed evidence.
-12. Execute the structured output and guardrail tests in Part B.
-13. Execute and manually score the seven security and robustness cases.
-14. Import and verify the reusable AI service in Part C.
-15. Execute the 17 integrated regression and security cases.
-16. Score the actual integrated service responses.
-17. Generate the versioned integration bundle.
-18. Export the Integration Report in Markdown and PDF.
-19. Update the project README.
-20. Verify the required deliverables.
-21. Save `UniGuide_Week6_Final.zip`.
-22. Commit reviewed and authorised artefacts to the existing GitHub repository.
-
-**Important:** The local service requires the authorised synthetic evidence catalogue, configuration files, readiness record and prompt files at their expected project paths.
-
-Private evaluation inputs may be restored from the authorised project backup rather than obtained from the public repository.
-
-Previously saved experimental evidence should be preserved. New experiments must be versioned when model settings, configurations or controls change.
-
-## 13. Data and Access Considerations
-
-UniGuide uses institutional academic documents that may be subject to copyright and distribution restrictions.
-
-The project treats document reuse permissions as Not Verified until appropriate authorisation or another applicable legal basis is established.
-
-The following practices must be maintained:
-
-- Preserve original source references and version information.
-- Avoid uploading restricted documents to public repositories.
-- Do not publish confidential or personally identifiable information.
-- Verify document permissions before downstream use.
-- Maintain local backups of restricted project artefacts.
-- Revalidate prepared data when source documents are updated.
-- Use permitted or synthetic inputs during model evaluation.
-- Avoid exposing API credentials in source code or notebook outputs.
-- Preserve original evaluation results for reproducible comparison.
-- Report model limitations and unsuccessful acceptance checks transparently.
-- Separate trusted system instructions from untrusted user input and evidence.
-- Prevent unauthorised evidence from being presented as official academic information.
-- Maintain versioned control records and evaluation evidence.
-- Avoid treating structural output validity as proof of factual correctness.
-- Do not present synthetic academic evidence as confirmed official UTM policy.
-
-Week 6 was conducted using synthetic academic evidence only.
-
-The project remains a development prototype and does not replace official UTM academic advisors or departments.
-
-## 14. Future Development
-
-### Week 6 Follow-up — Integration Recovery
-
-- Improve academic scope detection to reduce false refusals.
-- Strengthen conditional policy reasoning.
-- Improve date and academic deadline reasoning.
-- Improve missing-information handling and appropriate redirection.
-- Strengthen conflicting-evidence identification.
-- Improve native JSON response reliability.
-- Develop stronger semantic evidence and citation validation.
-- Investigate GPU-based inference and latency optimisation.
-- Review the Model Selection Decision Record using actual Week 6 evaluation evidence.
-- Preserve previous evaluation evidence for controlled comparison.
-
-### Week 7 — Retrieval-Augmented Generation
-
-- Resolve outstanding document permission and data-quality conditions.
-- Verify source currency and quarantined records.
-- Generate document embeddings from a permitted knowledge corpus.
-- Implement semantic search and vector indexing.
-- Develop document retrieval functionality.
-- Integrate retrieved academic evidence with the reusable AI service.
-- Preserve document and page metadata for source citations.
-- Evaluate retrieval relevance and document coverage.
-- Re-test indirect prompt injection after retrieval integration.
-- Re-evaluate model behaviour using authorised retrieved evidence.
-
-### Week 8 — Formal System Evaluation
-
-- Evaluate end-to-end academic question-answering accuracy.
-- Conduct independent evaluation using at least 30 verified academic queries.
-- Evaluate at least 20 predefined out-of-scope queries.
-- Measure citation correctness and retrieval performance.
-- Assess response latency and query-handling reliability.
-- Evaluate insufficient-information and out-of-scope behaviour.
-- Assess responsible AI controls and remaining limitations.
-- Conduct the document-update maintainability test.
-- Refine the system based on evaluation results.
-- Reassess the final system acceptance decision.
-
-### Longer-Term Development
-
-- Resolve outstanding data-quality and permission issues.
-- Expand academic document and programme coverage.
-- Improve extraction quality for complex PDF layouts.
-- Develop a user-friendly interface for UTM students.
-- Improve model efficiency and response quality.
-- Establish a maintainable process for updating academic documents.
-- Perform further validation before public deployment.
+Restricted data, private evaluation specifications, detailed answers and full experimental outputs are retained in authorised private storage unless publication is permitted.
 
 ---
 
-## Project Information
+## 17. How to Run the Project
 
-**Project Name:** UniGuide – UTM Academic Information Assistant
+### Prerequisites
 
-**Developer:** SHAMALAN A/L VELLU THAVAR
+- Python environment.
+- Google Colab or Jupyter Notebook.
+- Required Python libraries.
+- Hugging Face model access.
+- Authorised project data and evaluation artefacts.
 
-**Institution:** Universiti Teknologi Malaysia (UTM)
+GPU acceleration may be used where available.
 
-**Course:** AI Engineering
+### Week 4 – Data Quality Assessment
 
-**Programme:** Bachelor of Artificial Intelligence
+1. Open `notebooks/week4_quality.ipynb`.
+2. Restore the authorised prepared dataset.
+3. Execute automated validation.
+4. Perform manual inspection and triage.
+5. Generate the cleaned dataset and quality report.
 
-**Current Development Stage:** Week 6 — AI Integration, Prompt Engineering and Guardrails
+### Week 5 – Model Selection
 
-**Week 4 Data Quality-Gate Decision:** GO WITH CONDITIONS
+1. Open `notebooks/week5_model_selection.ipynb`.
+2. Restore the authorised synthetic evaluation dataset.
+3. Load the selected candidate models.
+4. Execute controlled model evaluation.
+5. Review model performance and failure analysis.
 
-**Week 5 Model Acceptance Decision:** HOLD
+### Week 6 – AI Integration
 
-**Week 6 Technical Implementation:** COMPLETED
+1. Open `notebooks/week6_ai_integration.ipynb`.
+2. Restore the existing project artefacts.
+3. Load Qwen2.5-1.5B-Instruct.
+4. Execute prompt configuration experiments.
+5. Implement and validate the AI guardrails.
+6. Execute the academic and security evaluation.
+7. Review the integration decision.
 
-**Week 6 Evaluation and Testing:** COMPLETED
+### Week 7 – Enhanced Application V2
 
-**Preferred Model for Further Investigation:** Qwen2.5-1.5B-Instruct
+1. Open `notebooks/week7_ai_enhancement.ipynb` in Google Colab.
+2. Restore the authorised Week 6 project backup.
+3. Verify the existing data and model readiness decisions.
+4. Load the same Qwen2.5-1.5B-Instruct checkpoint.
+5. Execute the Application V1 baseline checks.
+6. Run Part A to implement and test evidence retrieval.
+7. Run Part B to integrate and evaluate Application V2.
+8. Complete the original academic and security scoring rubrics.
+9. Run Part C to consolidate and re-test the enhanced application.
+10. Generate the evaluation reports and integration bundle.
+11. Export the final authorised project backup.
 
-**Preferred Integration Configuration:** V2 — Explicit
-
-**Week 6 Final Acceptance Decision:** HOLD — Integration Recovery and Re-test Required
-
-**Next Development Milestone:** Week 7 — Authorised Retrieval-Augmented Generation
+The public repository alone may not contain every private evaluation artefact required to reproduce the original experiments.
 
 ---
+
+## 18. Overall Project Performance
+
+| Development Stage | Academic Task Success |
+|---|---:|
+| Week 5 – SmolLM2 | 40% |
+| Week 5 – Qwen2.5 | 60% |
+| Week 6 – Integrated Application V1 | 50% |
+| Week 7 – Initial Application V2 | 40% |
+| Week 7 – Revised Application V2 | 100% |
+
+The development process involved iterative implementation, evaluation, failure analysis and enhancement.
+
+The most recent controlled comparison demonstrated improved academic performance, citation support and legitimate academic request handling.
+
+However, the results were obtained using a small, reused synthetic development dataset and should not be interpreted as independently validated production accuracy.
+
+---
+
+## 19. Current Project Status
+
+| Development Component | Status |
+|---|---|
+| Requirements Engineering | Completed |
+| System Architecture Design | Completed |
+| Data Preparation Pipeline | Completed |
+| Data Quality Validation | Completed |
+| Model Selection | Completed |
+| Prompt Engineering | Completed |
+| Structured Response Contract | Implemented |
+| Responsible AI Guardrails | Implemented |
+| Application V1 Integration | Implemented |
+| Application V2 Evidence Retrieval | Implemented |
+| Evidence-Rule Validation | Implemented |
+| Academic Regression Evaluation | Completed |
+| Security and Robustness Evaluation | Completed |
+| Reusable V2 AI Service | Implemented |
+| Formal Independent Evaluation | Pending |
+| Official Document Retrieval Authorisation | Pending |
+| Production Deployment | On Hold |
+
+---
+
+## 20. Current Limitations
+
+Despite the encouraging revised development results, UniGuide remains an academic AI engineering prototype.
+
+Current limitations include:
+
+- Evaluation was conducted using a small synthetic development dataset.
+- Previously evaluated questions were reused to measure regression recovery.
+- Independent generalisation has not yet been established.
+- Official UTM document permissions require further verification.
+- Quarantined dataset records require additional review.
+- Retrieval currently uses lexical similarity instead of semantic embeddings.
+- Evidence-rule validation covers recognised academic policy patterns rather than unrestricted academic reasoning.
+- Conflicts across separately retrieved evidence packets are not automatically reconciled.
+- Native JSON generation is not perfectly reliable.
+- Additional semantic grounding is required to prevent unsupported procedural suggestions.
+- Production-scale latency and reliability have not been established.
+
+The observed 100% task success applies only to the revised ten-item synthetic academic evaluation set.
+
+---
+
+## 21. Future Development
+
+Future enhancements include:
+
+- Conduct independent formal application evaluation.
+- Expand the authorised academic evaluation dataset.
+- Resolve outstanding document permissions and governance conditions.
+- Integrate verified official academic documents into the retrieval process.
+- Evaluate semantic embeddings and vector-based retrieval.
+- Strengthen evidence relevance and citation verification.
+- Improve handling of diverse and complex academic questions.
+- Enhance conflict detection across multiple evidence sources.
+- Develop a user-friendly academic chatbot interface.
+- Conduct additional security and privacy testing.
+- Evaluate application scalability and runtime performance.
+- Establish production acceptance criteria.
+
+### Next Development Milestone
+
+**Week 8 – Formal System Evaluation and Application Validation**
+
+---
+
+## 22. Data Access and Governance
+
+This project was developed for academic and educational purposes.
+
+The repository must not expose:
+
+- Confidential student information.
+- Unauthorised academic documents.
+- Private evaluation ground-truth answers.
+- Restricted datasets.
+- API keys or authentication credentials.
+- Unapproved detailed experimental outputs.
+
+Restricted artefacts are maintained in authorised private storage.
+
+The system is not an official UTM academic advisory service. Students should verify important academic decisions with the relevant authorised university department.
+
+---
+
+## 23. Project Information
+
+| Information | Details |
+|---|---|
+| Project Name | UniGuide – UTM Academic Information Assistant |
+| Developer | SHAMALAN A/L VELLU THAVAR |
+| Matric Number | A24AI0087 |
+| Institution | Universiti Teknologi Malaysia (UTM) |
+| Programme | Bachelor of Artificial Intelligence |
+| Course | AI Engineering |
+| Current Application Version | V2 |
+| Current Development Stage | Week 7 |
+| Selected AI Model | Qwen2.5-1.5B-Instruct |
+| Model Revision | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 |
+| Promoted Prompt Configuration | V2 – Explicit |
+| Academic Task Success | 100% (10/10 synthetic development items) |
+| Security and Regression Pass Rate | 100% (7/7 existing test cases) |
+| Development Readiness | Provisional |
+| Deployment Readiness | Hold |
+
+---
+
+## 24. Conclusion
+
+UniGuide demonstrates the systematic development of an academic information assistant through progressive AI engineering activities, structured experimentation and responsible AI practices.
+
+The Week 7 enhancement successfully integrated authorised synthetic evidence retrieval and evidence-rule validation into the existing AI application.
+
+Compared with the matched-runtime Application V1 baseline, the revised Application V2 improved academic task success from 50% to 100% and security and regression test performance from 5/7 to 7/7 on the existing synthetic development cases.
+
+The project preserves the original implementation, configuration history and evaluation evidence to support reproducibility and engineering transparency.
+
+Although the revised results demonstrate significant development improvements, further independent evaluation and data-governance verification are required before formal application acceptance or real-world deployment.
+
+---
+
+**Developed by SHAMALAN A/L VELLU THAVAR**
+
+**Bachelor of Artificial Intelligence**
+
+**Universiti Teknologi Malaysia (UTM)**
+
+*AI Engineering – Academic Development Project*
